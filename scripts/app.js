@@ -1,8 +1,9 @@
 /**
- * Vikram Kasu — High-End Studio Portfolio Controller (v2)
- * - Smooth 60fps damped 3D centerpiece & card hover tilt
- * - Gliding Soft-Mint capsule indicators
- * - Clean centered Case-Study Modal with tabbed sub-views (Overview / How It Works / Results & Stack)
+ * Vikram Kasu — v3 Atelier Edition Interaction Engine
+ * - Native View Transitions Card-to-Modal Shared-Element Morph
+ * - Cursor-Tracked Radial Spotlight Borders (21st.dev pattern)
+ * - Damped 60fps 3D Hero Deck (auto-sleeping at 0% idle CPU)
+ * - Gliding Pill Rails (Header, Archive Filter, and Modal Tabs)
  */
 (() => {
   "use strict";
@@ -10,510 +11,530 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const ALL_ITEMS = [...DATA.flagship, ...DATA.moreWorks];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ALL_PROJECTS = [...DATA.flagship, ...DATA.archive];
+  const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Subtle Toast & Bottom Email Copy
+     1. Toast & Bottom Email Copy
      ------------------------------------------------------------------------ */
-  const toastEl = document.getElementById("toastPill");
+  const toastEl = document.getElementById("toastNotice");
   let toastTimer = null;
 
-  function showToast(msg) {
+  function notify(text) {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    toastEl.textContent = text;
     toastEl.classList.add("visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2200);
   }
 
-  document.querySelectorAll("[data-copy-mail]").forEach((el) => {
-    el.addEventListener("click", async () => {
-      const mail = DATA.profile.email;
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const email = DATA.profile.email;
       try {
-        await navigator.clipboard.writeText(mail);
+        await navigator.clipboard.writeText(email);
       } catch {
-        const t = document.createElement("textarea");
-        t.value = mail;
-        document.body.appendChild(t);
-        t.select();
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand("copy");
-        t.remove();
+        ta.remove();
       }
-      showToast(`Copied ${mail}`);
+      notify(`Copied ${email}`);
     });
   });
 
   /* ------------------------------------------------------------------------
-     2. Aesthetic Theme Mode Selector (Pearl & Emerald Studio <-> Velvet Noir)
+     2. Theme Switching (Warm Atelier Silk <-> Velvet Carbon Dark)
      ------------------------------------------------------------------------ */
-  const themeSelect = document.getElementById("aestheticModeSelect");
+  const themeSelect = document.getElementById("themeModeSelect");
+  const headerThemeBtn = document.getElementById("headerThemeBtn");
 
-  function setTheme(mode, notify = false) {
-    const next = mode === "noir" ? "noir" : "pearl";
-    if (next === "noir") {
-      document.documentElement.setAttribute("data-theme", "noir");
+  function applyTheme(mode, announce = false) {
+    const isDark = mode === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
     try {
-      localStorage.setItem("vk_studio_theme", next);
-    } catch {}
-    if (themeSelect && themeSelect.value !== next) themeSelect.value = next;
-    if (notify) {
-      showToast(next === "noir" ? "Velvet Noir palette enabled" : "Pearl & Emerald Studio palette enabled");
+      localStorage.setItem("vk_atelier_theme", isDark ? "dark" : "light");
+    } catch { }
+    if (themeSelect) themeSelect.value = isDark ? "dark" : "light";
+    if (headerThemeBtn) {
+      headerThemeBtn.textContent = isDark ? "☀" : "☾";
+      headerThemeBtn.setAttribute("aria-label", isDark ? "Switch to Warm Atelier Light theme" : "Switch to Velvet Carbon Dark theme");
+    }
+    if (announce) {
+      notify(isDark ? "Velvet Carbon Dark enabled" : "Warm Atelier Light enabled");
     }
   }
 
   try {
-    const saved = localStorage.getItem("vk_studio_theme");
-    if (saved) setTheme(saved, false);
-  } catch {}
+    const saved = localStorage.getItem("vk_atelier_theme");
+    if (saved) applyTheme(saved, false);
+  } catch { }
 
   if (themeSelect) {
-    themeSelect.addEventListener("change", (e) => setTheme(e.target.value, true));
+    themeSelect.addEventListener("change", (e) => applyTheme(e.target.value, true));
+  }
+  if (headerThemeBtn) {
+    headerThemeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark", true);
+    });
   }
 
   /* ------------------------------------------------------------------------
-     3. Gliding Soft-Mint Capsule Indicator
+     3. Reusable Gliding Pill Rail
      ------------------------------------------------------------------------ */
-  function attachGlideCapsule(containerEl, btnSelector) {
-    if (!containerEl) return () => {};
-    const pill = containerEl.querySelector(".mint-glide-pill");
-    if (!pill) return () => {};
+  function bindGlidePill(container, itemSel, pillSel, xVar = "--gx", wVar = "--gw") {
+    if (!container) return () => { };
+    const pill = container.querySelector(pillSel);
+    if (!pill) return () => { };
 
-    function update() {
-      const active = containerEl.querySelector(`${btnSelector}.active`);
+    function sync() {
+      const active = container.querySelector(`${itemSel}.active`);
       if (!active) return;
-      pill.style.setProperty("--pill-x", `${active.offsetLeft}px`);
-      pill.style.setProperty("--pill-w", `${active.offsetWidth}px`);
+      pill.style.setProperty(xVar, `${active.offsetLeft}px`);
+      pill.style.setProperty(wVar, `${active.offsetWidth}px`);
     }
 
-    requestAnimationFrame(update);
-    window.addEventListener("resize", update, { passive: true });
+    requestAnimationFrame(sync);
+    window.addEventListener("resize", sync, { passive: true });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(update);
+      document.fonts.ready.then(sync);
     }
-    return update;
+    return sync;
   }
 
-  const topCapsuleNav = document.getElementById("topCapsuleNav");
-  const syncTopNav = attachGlideCapsule(topCapsuleNav, ".capsule-link");
-  const navLinks = topCapsuleNav ? [...topCapsuleNav.querySelectorAll(".capsule-link")] : [];
+  const topNavWrap = document.getElementById("topNavWrap");
+  const syncTopNav = bindGlidePill(topNavWrap, ".nav-item", ".glide-pill");
+  const topNavItems = topNavWrap ? [...topNavWrap.querySelectorAll(".nav-item")] : [];
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.forEach((l) => l.classList.toggle("active", l === link));
+  topNavItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      topNavItems.forEach((n) => n.classList.toggle("active", n === item));
       syncTopNav();
     });
   });
 
-  const sections = ["home", "work", "capabilities", "more", "directory"]
+  const observedSections = ["overview", "work", "archive", "directory"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  if (sections.length && "IntersectionObserver" in window) {
-    const secObs = new IntersectionObserver(
+  if (observedSections.length && "IntersectionObserver" in window) {
+    const navObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const hash = `#${entry.target.id}`;
-          navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === hash));
+          topNavItems.forEach((n) => n.classList.toggle("active", n.getAttribute("href") === hash));
           syncTopNav();
         });
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0.02 }
+      { rootMargin: "-28% 0px -58% 0px", threshold: 0.02 }
     );
-    sections.forEach((s) => secObs.observe(s));
+    observedSections.forEach((s) => navObs.observe(s));
   }
 
   /* ------------------------------------------------------------------------
-     4. Damped 60fps 3D Hero Centerpiece & Card Tilt (Auto-Sleeps at Rest)
+     4. Hero Interactive 3D Concentric Product Deck
      ------------------------------------------------------------------------ */
-  const heroSection = document.getElementById("home");
-  const heroFigure = document.getElementById("hero3dFigure");
+  const heroDeckCard = document.getElementById("heroDeckCard");
+  const heroDeckPills = document.getElementById("heroDeckPills");
+  const heroDeckBody = document.getElementById("heroDeckBody");
+  const heroDeckDomain = document.getElementById("heroDeckDomain");
+  const heroDeckInspectBtn = document.getElementById("heroDeckInspectBtn");
 
-  if (heroSection && heroFigure && !reducedMotion) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, active = false, raf = null;
+  function renderHeroSlide(item) {
+    if (!heroDeckBody || !item) return;
+    heroDeckBody.innerHTML = `
+      <span class="deck-outcome-chip">✦ ${item.outcomeBadge}</span>
+      <h2>${item.title}</h2>
+      <p>${item.simpleSummary}</p>
+    `;
+    if (heroDeckDomain) heroDeckDomain.textContent = item.domain;
+    if (heroDeckInspectBtn) heroDeckInspectBtn.setAttribute("data-open-project", item.id);
+  }
 
-    function tickHero() {
-      cx += (tx - cx) * 0.1;
-      cy += (ty - cy) * 0.1;
-      heroFigure.style.setProperty("--hero-rx", `${cx.toFixed(2)}deg`);
-      heroFigure.style.setProperty("--hero-ry", `${cy.toFixed(2)}deg`);
-      if (!active && Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01) {
-        raf = null;
+  if (heroDeckPills && DATA.flagship.length) {
+    heroDeckPills.innerHTML = DATA.flagship
+      .map(
+        (f, i) =>
+          `<button type="button" class="deck-pill-btn${i === 0 ? " active" : ""}" data-hero-id="${f.id}">${f.title.split(" ")[0]}</button>`
+      )
+      .join("");
+
+    renderHeroSlide(DATA.flagship[0]);
+
+    heroDeckPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".deck-pill-btn");
+      if (!btn || btn.classList.contains("active")) return;
+      const target = DATA.flagship.find((f) => f.id === btn.dataset.heroId);
+      if (!target) return;
+
+      heroDeckPills.querySelectorAll(".deck-pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+
+      if (prefersReduced()) {
+        renderHeroSlide(target);
       } else {
-        raf = requestAnimationFrame(tickHero);
+        heroDeckBody.classList.add("swapping");
+        setTimeout(() => {
+          renderHeroSlide(target);
+          requestAnimationFrame(() => heroDeckBody.classList.remove("swapping"));
+        }, 140);
       }
-    }
-
-    heroSection.addEventListener("pointermove", (e) => {
-      const r = heroSection.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      ty = nx * 14;
-      tx = -ny * 10;
-      active = true;
-      if (!raf) raf = requestAnimationFrame(tickHero);
-    });
-
-    heroSection.addEventListener("pointerleave", () => {
-      active = false;
-      tx = 0;
-      ty = 0;
-      if (!raf) raf = requestAnimationFrame(tickHero);
     });
   }
 
-  function bind3DCard(card) {
-    if (reducedMotion) return;
+  if (heroDeckCard) {
     let tx = 0, ty = 0, cx = 0, cy = 0, inside = false, raf = null;
 
-    function loop() {
+    function tickDeck() {
       cx += (tx - cx) * 0.14;
       cy += (ty - cy) * 0.14;
-      card.style.setProperty("--rx", `${cx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${cy.toFixed(2)}deg`);
+      heroDeckCard.style.setProperty("--hrx", `${cx.toFixed(2)}deg`);
+      heroDeckCard.style.setProperty("--hry", `${cy.toFixed(2)}deg`);
       if (!inside && Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01) {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
+        heroDeckCard.style.setProperty("--hrx", "0deg");
+        heroDeckCard.style.setProperty("--hry", "0deg");
         raf = null;
       } else {
-        raf = requestAnimationFrame(loop);
+        raf = requestAnimationFrame(tickDeck);
       }
     }
 
-    card.addEventListener("pointerenter", () => {
+    heroDeckCard.addEventListener("pointerenter", () => {
+      if (prefersReduced()) return;
       inside = true;
-      if (!raf) raf = requestAnimationFrame(loop);
+      if (!raf) raf = requestAnimationFrame(tickDeck);
     });
 
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
+    heroDeckCard.addEventListener("pointermove", (e) => {
+      if (prefersReduced()) return;
+      const r = heroDeckCard.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      ty = nx * 6;
-      tx = -ny * 6;
-      if (!raf) raf = requestAnimationFrame(loop);
+      ty = nx * 7;
+      tx = -ny * 7;
+      if (!raf) raf = requestAnimationFrame(tickDeck);
     });
 
-    card.addEventListener("pointerleave", () => {
+    heroDeckCard.addEventListener("pointerleave", () => {
       inside = false;
       tx = 0;
       ty = 0;
-      if (!raf) raf = requestAnimationFrame(loop);
+      if (!raf && !prefersReduced()) raf = requestAnimationFrame(tickDeck);
     });
   }
 
   /* ------------------------------------------------------------------------
-     5. Render 4 Flagship Works (Simple Surface, Rich Visuals)
+     5. Render 4 Flagship Spotlight Cards + Contained Interactive Micro-Scenes
      ------------------------------------------------------------------------ */
-  const flagshipGrid = document.getElementById("flagshipGrid");
+  const spotlightGrid = document.getElementById("spotlightGrid");
 
-  const visualPreviews = {
-    aster: {
-      icon: "✦",
-      mint: true,
-      headline: "Web-Verified AI Answer",
-      sub: "2-Agent Google Search Audit",
-      badge: "Cited ✓"
-    },
-    aetheris: {
-      icon: "◎",
-      mint: false,
-      headline: "Grad-CAM Tissue Scan",
-      sub: "In-Browser ONNX Neural Net",
-      badge: "98.8% Acc"
-    },
-    marksecure: {
-      icon: "◈",
-      mint: false,
-      headline: "5-Sector Hidden Watermark",
-      sub: "Forensic ELA & C2PA Seal",
-      badge: "IEEE Paper"
-    },
-    moematch: {
-      icon: "⚡",
-      mint: true,
-      headline: "19,956-Title Taste Engine",
-      sub: "4-Channel Hybrid ML Search",
-      badge: "< 50 ms"
+  function buildMicroScene(type) {
+    if (type === "aetheris") {
+      return `
+        <div class="scene-aetheris" aria-hidden="true">
+          <div class="optical-scan-lens"></div>
+        </div>`;
     }
-  };
-
-  if (flagshipGrid) {
-    flagshipGrid.innerHTML = DATA.flagship
-      .map((item) => {
-        const vp = visualPreviews[item.id] || visualPreviews.aster;
-        return `
-        <article class="flagship-card">
+    if (type === "marksecure") {
+      return `
+        <div class="scene-marksecure" aria-hidden="true">
+          <div class="foil-sheen-band"></div>
           <div>
-            <div class="flagship-visual-stage">
-              <div class="stage-top-meta">
-                <span class="stage-num-pill">${item.tag}</span>
-                <span class="stage-live-dot">Live App</span>
-              </div>
-              <div class="micro-scene">
-                <div class="glass-preview-chip">
-                  <div style="display:flex;align-items:center;gap:13px;">
-                    <span class="preview-orb${vp.mint ? " mint" : ""}">${vp.icon}</span>
-                    <div class="preview-copy">
-                      <strong>${vp.headline}</strong>
-                      <span>${vp.sub}</span>
-                    </div>
-                  </div>
-                  <span class="preview-metric-pill">${vp.badge}</span>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.7rem;color:#64748B;">
-                <span>Interactive Case Study</span>
-                <span>Click below for details</span>
-              </div>
-            </div>
-
-            <div class="flagship-body">
-              <div>
-                <div class="work-category-label">${item.tag}</div>
-                <h3 class="flagship-title">${item.title}</h3>
-              </div>
-              <p class="flagship-desc">${item.simpleSummary}</p>
-              <div class="simple-tag-row">
-                ${item.pills.map((p) => `<span class="simple-tag">${p}</span>`).join("")}
-              </div>
-            </div>
+            <div style="font-size:0.76rem;font-weight:700;color:#F8FAFC;margin-bottom:4px;">Credential Seal</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(248,250,252,0.52);">C2PA · 5-Sector LSB</div>
           </div>
-
-          <div class="card-btn-row">
-            <button type="button" class="detail-open-btn" data-open-case="${item.id}">
-              <span>View Details</span>
-              <span aria-hidden="true">→</span>
-            </button>
-            <a class="external-text-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">
-              Open Live App ↗
-            </a>
-          </div>
-        </article>`;
-      })
-      .join("");
-
-    flagshipGrid.querySelectorAll(".flagship-card").forEach(bind3DCard);
+          <span class="wafer-seal">◈</span>
+        </div>`;
+    }
+    if (type === "moematch") {
+      return `
+        <div class="scene-moematch" aria-hidden="true">
+          <div class="fan-card left"></div>
+          <div class="fan-card center">98% Match</div>
+          <div class="fan-card right"></div>
+        </div>`;
+    }
+    return `
+      <div class="scene-aster" aria-hidden="true">
+        <div class="scene-aster-line"></div>
+        <div class="scene-aster-line short"></div>
+        <span class="scene-aster-status">✓ Verified via Web Search</span>
+      </div>`;
   }
 
-  /* ------------------------------------------------------------------------
-     6. Render More Projects & Research Grid (Clean about.google Bento Style)
-     ------------------------------------------------------------------------ */
-  const moreWorksGrid = document.getElementById("moreWorksGrid");
-  const moreFilterCapsule = document.getElementById("moreFilterCapsule");
-  const syncMoreFilter = attachGlideCapsule(moreFilterCapsule, ".filter-btn");
-
-  function renderMoreWorks(cat = "all") {
-    if (!moreWorksGrid) return;
-    const items = cat === "all" ? DATA.moreWorks : DATA.moreWorks.filter((w) => w.category === cat);
-
-    moreWorksGrid.innerHTML = items
+  if (spotlightGrid) {
+    spotlightGrid.innerHTML = DATA.flagship
       .map(
-        (w, i) => `
-      <article class="clean-work-card entering" style="animation-delay:${i * 40}ms">
+        (item) => `
+      <article class="spotlight-card" data-card-shell="${item.id}">
         <div>
-          <div class="clean-card-eyebrow">${w.tag}</div>
-          <h3>${w.title}</h3>
-          <p>${w.simpleSummary}</p>
-          <div class="simple-tag-row" style="margin-top:16px;">
-            ${w.pills.map((p) => `<span class="simple-tag">${p}</span>`).join("")}
+          <div class="micro-stage" data-open-project="${item.id}" role="button" tabindex="-1" aria-label="Inspect ${item.title}">
+            <span class="stage-badge-top">${item.outcomeBadge}</span>
+            ${buildMicroScene(item.sceneType)}
+          </div>
+          <div class="spotlight-content">
+            <div class="spotlight-title-row">
+              <h3 class="spotlight-title">${item.title}</h3>
+              <span class="spotlight-domain">${item.domain}</span>
+            </div>
+            <p class="spotlight-summary">${item.simpleSummary}</p>
           </div>
         </div>
-        <div class="clean-card-footer">
-          <button type="button" class="subtle-detail-btn" data-open-case="${w.id}">
-            View Details →
+        <div class="spotlight-footer">
+          <button type="button" class="inspect-btn" data-open-project="${item.id}">
+            <span>View Project</span>
+            <span aria-hidden="true">→</span>
           </button>
-          ${
-            w.liveUrl
-              ? `<a class="external-text-link" href="${w.liveUrl}" target="_blank" rel="noopener noreferrer">${w.liveLabel || "Live Demo"} ↗</a>`
-              : w.repoUrl
-              ? `<a class="external-text-link" href="${w.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-              : `<span style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;">Private R&amp;D</span>`
-          }
+          <a class="live-out-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">
+            Live App ↗
+          </a>
         </div>
       </article>`
       )
       .join("");
-  }
 
-  renderMoreWorks("all");
-
-  if (moreFilterCapsule) {
-    moreFilterCapsule.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn || btn.classList.contains("active")) return;
-      moreFilterCapsule.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      syncMoreFilter();
-      renderMoreWorks(btn.dataset.cat);
+    /* 21st.dev Cursor-Tracked Radial Border Spotlight */
+    spotlightGrid.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+      });
     });
   }
 
   /* ------------------------------------------------------------------------
-     7. Centered Architectural Case-Study Modal (On-Demand Deep Information)
+     6. Render Swiss Editorial Archive Rows (Remaining 6 Repositories)
      ------------------------------------------------------------------------ */
-  const modalBackdrop = document.getElementById("caseModalBackdrop");
-  const modalEyebrow = document.getElementById("modalEyebrow");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalPaneOverview = document.getElementById("modalPaneOverview");
-  const modalPaneHow = document.getElementById("modalPaneHow");
-  const modalPaneTech = document.getElementById("modalPaneTech");
-  const modalActions = document.getElementById("modalActionGroup");
-  const modalCloseBtn = document.getElementById("modalCloseBtn");
-  const modalTabBtns = [...document.querySelectorAll("[data-modal-tab]")];
-  let prevFocus = null;
+  const swissArchiveCard = document.getElementById("swissArchiveCard");
+  const archiveFilterRail = document.getElementById("archiveFilterRail");
+  const syncArchiveFilter = bindGlidePill(archiveFilterRail, ".archive-filter-btn", ".glide-pill");
 
-  function switchModalTab(tabKey) {
-    modalTabBtns.forEach((b) => {
-      const act = b.dataset.modalTab === tabKey;
-      b.classList.toggle("active", act);
-      b.setAttribute("aria-selected", String(act));
-    });
-    document.querySelectorAll(".modal-pane").forEach((p) => {
-      p.classList.toggle("active", p.dataset.pane === tabKey);
+  function renderArchive(cat = "all") {
+    if (!swissArchiveCard) return;
+    const rows = cat === "all" ? DATA.archive : DATA.archive.filter((r) => r.category === cat);
+    swissArchiveCard.innerHTML = rows
+      .map(
+        (row) => `
+      <button type="button" class="archive-row" data-open-project="${row.id}" data-card-shell="${row.id}">
+        <span class="archive-row-title">${row.title}</span>
+        <span class="archive-row-desc">${row.simpleSummary}</span>
+        <span class="archive-row-meta">
+          <span class="archive-domain-chip">${row.domain}</span>
+          <span class="archive-arrow" aria-hidden="true">→</span>
+        </span>
+      </button>`
+      )
+      .join("");
+  }
+
+  renderArchive("all");
+
+  if (archiveFilterRail) {
+    archiveFilterRail.addEventListener("click", (e) => {
+      const btn = e.target.closest(".archive-filter-btn");
+      if (!btn || btn.classList.contains("active")) return;
+      archiveFilterRail.querySelectorAll(".archive-filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      syncArchiveFilter();
+      renderArchive(btn.dataset.cat);
     });
   }
 
-  modalTabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => switchModalTab(btn.dataset.modalTab));
-  });
+  /* ------------------------------------------------------------------------
+     7. Centered Case-Study Modal with Native View Transitions Shared-Element Morph
+     ------------------------------------------------------------------------ */
+  const modalOverlay = document.getElementById("caseModalOverlay");
+  const modalDialog = document.getElementById("caseModalDialog");
+  const modalDomain = document.getElementById("modalDomainLine");
+  const modalTitle = document.getElementById("modalTitleHeading");
+  const paneOverview = document.getElementById("paneOverview");
+  const paneHow = document.getElementById("paneHow");
+  const paneTech = document.getElementById("paneTech");
+  const modalLinksRow = document.getElementById("modalLinksRow");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalTabsRail = document.getElementById("modalTabsRail");
+  const syncModalTabs = bindGlidePill(modalTabsRail, ".modal-tab", ".modal-tab-pill", "--mtx", "--mtw");
 
-  function openCaseModal(id) {
-    const item = ALL_ITEMS.find((x) => x.id === id);
-    if (!item || !modalBackdrop) return;
+  let activeSourceCard = null;
+  let lastFocus = null;
 
-    prevFocus = document.activeElement;
-    modalEyebrow.textContent = item.tag;
+  function setModalTab(tabId) {
+    if (!modalTabsRail) return;
+    modalTabsRail.querySelectorAll(".modal-tab").forEach((t) => {
+      const isAct = t.dataset.tab === tabId;
+      t.classList.toggle("active", isAct);
+      t.setAttribute("aria-selected", String(isAct));
+    });
+    syncModalTabs();
+    document.querySelectorAll(".modal-section-pane").forEach((p) => {
+      p.classList.toggle("active", p.dataset.pane === tabId);
+    });
+  }
+
+  if (modalTabsRail) {
+    modalTabsRail.addEventListener("click", (e) => {
+      const tab = e.target.closest(".modal-tab");
+      if (tab) setModalTab(tab.dataset.tab);
+    });
+  }
+
+  function populateModal(item) {
+    modalDomain.textContent = item.domain;
     modalTitle.textContent = item.title;
 
-    modalPaneOverview.innerHTML = `
-      <p class="modal-overview-lead">${item.modalOverview}</p>
-      <div class="modal-metrics-trio">
+    paneOverview.innerHTML = `
+      <p class="modal-lead-copy">${item.modalOverview}</p>
+      <div class="metrics-row-3">
         ${item.metrics
-          .map(
-            (m) => `
-          <div class="modal-metric-card">
+        .map(
+          (m) => `
+          <div class="metric-box">
             <strong>${m.value}</strong>
             <span>${m.label}</span>
           </div>`
-          )
-          .join("")}
+        )
+        .join("")}
       </div>
     `;
 
-    modalPaneHow.innerHTML = `
-      <ul class="modal-step-list">
+    paneHow.innerHTML = `
+      <ul class="clean-step-list">
         ${item.howItWorks
-          .map(
-            (step, idx) => `
+        .map(
+          (s, i) => `
           <li>
-            <span class="step-badge">0${idx + 1}</span>
-            <span>${step}</span>
+            <span class="step-dot">${i + 1}</span>
+            <span>${s}</span>
           </li>`
-          )
-          .join("")}
+        )
+        .join("")}
       </ul>
     `;
 
-    modalPaneTech.innerHTML = `
-      <ul class="modal-step-list" style="margin-bottom:20px;">
+    paneTech.innerHTML = `
+      <ul class="clean-step-list">
         ${item.validation
-          .map(
-            (v) => `
+        .map(
+          (v) => `
           <li>
-            <span class="step-badge">✓</span>
+            <span class="step-dot">✓</span>
             <span>${v}</span>
           </li>`
-          )
-          .join("")}
+        )
+        .join("")}
       </ul>
-      <div style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">
-        Technologies Used
-      </div>
-      <div class="simple-tag-row">
-        ${item.stack.map((s) => `<span class="simple-tag">${s}</span>`).join("")}
+      <div class="stack-pills">
+        ${item.stack.map((s) => `<span class="stack-chip">${s}</span>`).join("")}
       </div>
     `;
 
-    const buttons = [];
+    const actions = [];
     if (item.liveUrl) {
-      buttons.push(
-        `<a class="github-pill-btn" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${item.liveLabel || "Open Live App"} ↗</a>`
+      actions.push(
+        `<a class="primary-pill-btn compact" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${item.liveLabel || "Open Live App"} ↗</a>`
       );
     }
     if (item.secondaryLiveUrl) {
-      buttons.push(
-        `<a class="subtle-detail-btn" href="${item.secondaryLiveUrl}" target="_blank" rel="noopener noreferrer">${item.secondaryLiveLabel} ↗</a>`
+      actions.push(
+        `<a class="secondary-pill-btn" style="padding-block:8px;font-size:0.81rem;" href="${item.secondaryLiveUrl}" target="_blank" rel="noopener noreferrer">${item.secondaryLiveLabel} ↗</a>`
       );
     }
     if (item.repoUrl && !item.isPrivate) {
-      buttons.push(
-        `<a class="subtle-detail-btn" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>`
+      actions.push(
+        `<a class="secondary-pill-btn" style="padding-block:8px;font-size:0.81rem;" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>`
       );
     }
     if (item.secondaryRepoUrl) {
-      buttons.push(
-        `<a class="subtle-detail-btn" href="${item.secondaryRepoUrl}" target="_blank" rel="noopener noreferrer">${item.secondaryRepoLabel} ↗</a>`
+      actions.push(
+        `<a class="secondary-pill-btn" style="padding-block:8px;font-size:0.81rem;" href="${item.secondaryRepoUrl}" target="_blank" rel="noopener noreferrer">${item.secondaryRepoLabel} ↗</a>`
       );
     }
     if (item.isPrivate) {
-      buttons.push(`<span class="soft-pill-tag">Private R&amp;D Repository</span>`);
+      actions.push(`<span class="stack-chip">Private R&amp;D Repository</span>`);
     }
-    modalActions.innerHTML = buttons.join("");
-
-    switchModalTab("overview");
-    modalBackdrop.classList.add("open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modalCloseBtn.focus();
+    modalLinksRow.innerHTML = actions.join("");
   }
 
-  function closeCaseModal() {
-    if (!modalBackdrop || !modalBackdrop.classList.contains("open")) return;
-    modalBackdrop.classList.remove("open");
-    modalBackdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+  function openProjectModal(projectId, triggerEl) {
+    const item = ALL_PROJECTS.find((p) => p.id === projectId);
+    if (!item || !modalOverlay) return;
+
+    lastFocus = document.activeElement;
+    activeSourceCard =
+      (triggerEl && triggerEl.closest("[data-card-shell]")) ||
+      document.querySelector(`[data-card-shell="${projectId}"]`);
+
+    const applyOpenState = () => {
+      populateModal(item);
+      if (activeSourceCard) activeSourceCard.style.viewTransitionName = "";
+      modalDialog.style.viewTransitionName = "active-case-shell";
+      modalOverlay.classList.add("open");
+      modalOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      setModalTab("overview");
+      modalCloseBtn.focus();
+    };
+
+    if (document.startViewTransition && activeSourceCard && !prefersReduced()) {
+      activeSourceCard.style.viewTransitionName = "active-case-shell";
+      const vt = document.startViewTransition(applyOpenState);
+      vt.finished.finally(() => {
+        modalDialog.style.viewTransitionName = "";
+      });
+    } else {
+      applyOpenState();
+      modalDialog.style.viewTransitionName = "";
+    }
+  }
+
+  function closeProjectModal() {
+    if (!modalOverlay || !modalOverlay.classList.contains("open")) return;
+
+    const applyCloseState = () => {
+      modalOverlay.classList.remove("open");
+      modalOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      modalDialog.style.viewTransitionName = "";
+      if (activeSourceCard) activeSourceCard.style.viewTransitionName = "active-case-shell";
+    };
+
+    if (document.startViewTransition && activeSourceCard && !prefersReduced()) {
+      modalDialog.style.viewTransitionName = "active-case-shell";
+      const vt = document.startViewTransition(applyCloseState);
+      vt.finished.finally(() => {
+        if (activeSourceCard) activeSourceCard.style.viewTransitionName = "";
+        activeSourceCard = null;
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      });
+    } else {
+      applyCloseState();
+      if (activeSourceCard) activeSourceCard.style.viewTransitionName = "";
+      activeSourceCard = null;
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
   }
 
   document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-open-case]");
+    const trigger = e.target.closest("[data-open-project]");
     if (trigger) {
-      openCaseModal(trigger.dataset.openCase);
+      openProjectModal(trigger.getAttribute("data-open-project"), trigger);
     }
   });
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeCaseModal);
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeCaseModal();
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProjectModal);
+  if (modalOverlay) {
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeProjectModal();
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeCaseModal();
+    if (e.key === "Escape") closeProjectModal();
   });
-
-  /* ------------------------------------------------------------------------
-     8. Smooth Scroll Reveal
-     ------------------------------------------------------------------------ */
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    const rObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    reveals.forEach((el) => rObs.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("in-view"));
-  }
 })();
