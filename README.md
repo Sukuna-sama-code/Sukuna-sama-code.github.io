@@ -2,8 +2,17 @@
 
 Live Site Target: **[https://sukuna-sama-code.github.io/](https://sukuna-sama-code.github.io/)**
 
-Personal engineering portfolio of **Vikram Kasu (`@Sukuna-sama-code`)**, showcasing selected work across verifiable AI workspaces, browser-native medical computer vision, cryptographic media watermarking, and fast machine learning engines.
+Personal engineering portfolio of MEEEE(Ahem!)**Vikram Kasu (`@Sukuna-sama-code`)**, showcasing selected work across various domains to broaden my vision and ahh its not looking all that well lol
+Anyway i'll include some of my favourite works over here, do check them out if you are free
+<img width="220" height="248" alt="image" src="https://github.com/user-attachments/assets/2b499e4c-c727-449e-bd8e-466c9cf4260b" />
+<img width="1148" height="1528" alt="WhatsApp Image 2026-12-29 at 7 09 36 PM" src="https://github.com/user-attachments/assets/40fe9de9-5fe4-432e-9535-703a22e31607" />
 
+<img width="343" height="400" alt="image" src="https://github.com/user-attachments/assets/876b2b63-2170-4acb-911e-4b76ae449dbb" />
+
+
+
+Im very interested in AI/ML engineering, especially Agentic AI and app development(as u can see all the apps i've deployed phew)
+GoodBye I'll go sleep, i really need it, and hey u should take some rest too now and then...
 ## Featured Work
 
 - **Aster v3.0** — Private local-and-web AI workspace with live web-search fact-checking via Google ADK and built-in 100-digit offline scientific tools. ([Live App](https://asterslm.onrender.com))
