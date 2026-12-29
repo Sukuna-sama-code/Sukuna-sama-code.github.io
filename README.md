@@ -1,6 +1,6 @@
 # Vikram Kasu — Developer Portfolio (`Sukuna-sama-code.github.io`)
 
-Live Site Target: **[https://sukuna-sama-code.github.io/](https://sukuna-sama-code.github.io/)**
+Portfolio : **[https://sukuna-sama-code.github.io/](https://sukuna-sama-code.github.io/)**
 
 Personal engineering portfolio of MEEEE(Ahem!)**Vikram Kasu (`@Sukuna-sama-code`)**, showcasing selected work across various domains to broaden my vision and ahh its not looking all that well lol
 Anyway i'll include some of my favourite works over here, do check them out if you are free
