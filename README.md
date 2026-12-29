@@ -14,6 +14,7 @@ Anyway i'll include some of my favourite works over here, do check them out if y
 Im very interested in AI/ML engineering, especially Agentic AI and app development(as u can see all the apps i've deployed phew)
 GoodBye I'll go sleep, i really need it, and hey u should take some rest too now and then...
 Feel Free to check out my other works in my repo "https://github.com/Sukuna-sama-code"
+BTW IM IN DIRE NEED/HELP OF AN APP DESIGNER- ANYONE INTERESTED PLEASE COLAB!
 ## Featured Work
 
 - **AsterSLM** — Private local-and-web AI (text-only small language model)workspace with live web-search fact-checking via Google ADK(LLM auditor free agent which verifies the answers produced by the model for correctness) and built-in 100-digit offline scientific tools. ([Live App](https://asterslm.onrender.com))
@@ -25,3 +26,4 @@ Feel Free to check out my other works in my repo "https://github.com/Sukuna-sama
 
 - **Email:** `nsmxa45vikram@gmail.com`
 - **GitHub:** [https://github.com/Sukuna-sama-code](https://github.com/Sukuna-sama-code)
+- **Discord** https://discord.com/channels/@me/1378649468702036051/1587472996950347957
