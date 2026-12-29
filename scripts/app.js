@@ -1,9 +1,8 @@
 /**
- * Vikram Kasu — v3 Atelier Edition Interaction Engine
- * - Native View Transitions Card-to-Modal Shared-Element Morph
- * - Cursor-Tracked Radial Spotlight Borders (21st.dev pattern)
- * - Damped 60fps 3D Hero Deck (auto-sleeping at 0% idle CPU)
- * - Gliding Pill Rails (Header, Archive Filter, and Modal Tabs)
+ * Vikram Kasu — Portfolio Interaction Controller
+ * - On-card Screen 1 / Screen 2 real-screenshot quick switchers + modal multi-screen viewer
+ * - Chromatic Iris & Dawn Light <-> Midnight Cosmos Dark palettes
+ * - Native View Transitions shared-element card-to-modal morphing
  */
 (() => {
   "use strict";
@@ -46,7 +45,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Theme Switching (Warm Atelier Silk <-> Velvet Carbon Dark)
+     2. Chromatic Theme Switching
      ------------------------------------------------------------------------ */
   const themeSelect = document.getElementById("themeModeSelect");
   const headerThemeBtn = document.getElementById("headerThemeBtn");
@@ -59,22 +58,25 @@
       document.documentElement.removeAttribute("data-theme");
     }
     try {
-      localStorage.setItem("vk_atelier_theme", isDark ? "dark" : "light");
-    } catch { }
+      localStorage.setItem("vk_chromatic_theme", isDark ? "dark" : "light");
+    } catch {}
     if (themeSelect) themeSelect.value = isDark ? "dark" : "light";
     if (headerThemeBtn) {
       headerThemeBtn.textContent = isDark ? "☀" : "☾";
-      headerThemeBtn.setAttribute("aria-label", isDark ? "Switch to Warm Atelier Light theme" : "Switch to Velvet Carbon Dark theme");
+      headerThemeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to Iris & Dawn Light palette" : "Switch to Midnight Cosmos Dark palette"
+      );
     }
     if (announce) {
-      notify(isDark ? "Velvet Carbon Dark enabled" : "Warm Atelier Light enabled");
+      notify(isDark ? "Midnight Cosmos palette active" : "Iris & Dawn palette active");
     }
   }
 
   try {
-    const saved = localStorage.getItem("vk_atelier_theme");
+    const saved = localStorage.getItem("vk_chromatic_theme");
     if (saved) applyTheme(saved, false);
-  } catch { }
+  } catch {}
 
   if (themeSelect) {
     themeSelect.addEventListener("change", (e) => applyTheme(e.target.value, true));
@@ -87,12 +89,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Reusable Gliding Pill Rail
+     3. Gliding Pill Indicator Rail
      ------------------------------------------------------------------------ */
   function bindGlidePill(container, itemSel, pillSel, xVar = "--gx", wVar = "--gw") {
-    if (!container) return () => { };
+    if (!container) return () => {};
     const pill = container.querySelector(pillSel);
-    if (!pill) return () => { };
+    if (!pill) return () => {};
 
     function sync() {
       const active = container.querySelector(`${itemSel}.active`);
@@ -134,173 +136,72 @@
           syncTopNav();
         });
       },
-      { rootMargin: "-28% 0px -58% 0px", threshold: 0.02 }
+      { rootMargin: "-24% 0px -58% 0px", threshold: 0.02 }
     );
     observedSections.forEach((s) => navObs.observe(s));
   }
 
   /* ------------------------------------------------------------------------
-     4. Hero Interactive 3D Concentric Product Deck
-     ------------------------------------------------------------------------ */
-  const heroDeckCard = document.getElementById("heroDeckCard");
-  const heroDeckPills = document.getElementById("heroDeckPills");
-  const heroDeckBody = document.getElementById("heroDeckBody");
-  const heroDeckDomain = document.getElementById("heroDeckDomain");
-  const heroDeckInspectBtn = document.getElementById("heroDeckInspectBtn");
-
-  function renderHeroSlide(item) {
-    if (!heroDeckBody || !item) return;
-    heroDeckBody.innerHTML = `
-      <span class="deck-outcome-chip">✦ ${item.outcomeBadge}</span>
-      <h2>${item.title}</h2>
-      <p>${item.simpleSummary}</p>
-    `;
-    if (heroDeckDomain) heroDeckDomain.textContent = item.domain;
-    if (heroDeckInspectBtn) heroDeckInspectBtn.setAttribute("data-open-project", item.id);
-  }
-
-  if (heroDeckPills && DATA.flagship.length) {
-    heroDeckPills.innerHTML = DATA.flagship
-      .map(
-        (f, i) =>
-          `<button type="button" class="deck-pill-btn${i === 0 ? " active" : ""}" data-hero-id="${f.id}">${f.title.split(" ")[0]}</button>`
-      )
-      .join("");
-
-    renderHeroSlide(DATA.flagship[0]);
-
-    heroDeckPills.addEventListener("click", (e) => {
-      const btn = e.target.closest(".deck-pill-btn");
-      if (!btn || btn.classList.contains("active")) return;
-      const target = DATA.flagship.find((f) => f.id === btn.dataset.heroId);
-      if (!target) return;
-
-      heroDeckPills.querySelectorAll(".deck-pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
-
-      if (prefersReduced()) {
-        renderHeroSlide(target);
-      } else {
-        heroDeckBody.classList.add("swapping");
-        setTimeout(() => {
-          renderHeroSlide(target);
-          requestAnimationFrame(() => heroDeckBody.classList.remove("swapping"));
-        }, 140);
-      }
-    });
-  }
-
-  if (heroDeckCard) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, inside = false, raf = null;
-
-    function tickDeck() {
-      cx += (tx - cx) * 0.14;
-      cy += (ty - cy) * 0.14;
-      heroDeckCard.style.setProperty("--hrx", `${cx.toFixed(2)}deg`);
-      heroDeckCard.style.setProperty("--hry", `${cy.toFixed(2)}deg`);
-      if (!inside && Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01) {
-        heroDeckCard.style.setProperty("--hrx", "0deg");
-        heroDeckCard.style.setProperty("--hry", "0deg");
-        raf = null;
-      } else {
-        raf = requestAnimationFrame(tickDeck);
-      }
-    }
-
-    heroDeckCard.addEventListener("pointerenter", () => {
-      if (prefersReduced()) return;
-      inside = true;
-      if (!raf) raf = requestAnimationFrame(tickDeck);
-    });
-
-    heroDeckCard.addEventListener("pointermove", (e) => {
-      if (prefersReduced()) return;
-      const r = heroDeckCard.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      ty = nx * 7;
-      tx = -ny * 7;
-      if (!raf) raf = requestAnimationFrame(tickDeck);
-    });
-
-    heroDeckCard.addEventListener("pointerleave", () => {
-      inside = false;
-      tx = 0;
-      ty = 0;
-      if (!raf && !prefersReduced()) raf = requestAnimationFrame(tickDeck);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Render 4 Flagship Spotlight Cards + Contained Interactive Micro-Scenes
+     4. Render 4 Flagship Spotlight Cards with Real Multi-Screen Previews
      ------------------------------------------------------------------------ */
   const spotlightGrid = document.getElementById("spotlightGrid");
 
-  function buildMicroScene(type) {
-    if (type === "aetheris") {
-      return `
-        <div class="scene-aetheris" aria-hidden="true">
-          <div class="optical-scan-lens"></div>
-        </div>`;
-    }
-    if (type === "marksecure") {
-      return `
-        <div class="scene-marksecure" aria-hidden="true">
-          <div class="foil-sheen-band"></div>
-          <div>
-            <div style="font-size:0.76rem;font-weight:700;color:#F8FAFC;margin-bottom:4px;">Credential Seal</div>
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(248,250,252,0.52);">C2PA · 5-Sector LSB</div>
-          </div>
-          <span class="wafer-seal">◈</span>
-        </div>`;
-    }
-    if (type === "moematch") {
-      return `
-        <div class="scene-moematch" aria-hidden="true">
-          <div class="fan-card left"></div>
-          <div class="fan-card center">98% Match</div>
-          <div class="fan-card right"></div>
-        </div>`;
-    }
-    return `
-      <div class="scene-aster" aria-hidden="true">
-        <div class="scene-aster-line"></div>
-        <div class="scene-aster-line short"></div>
-        <span class="scene-aster-status">✓ Verified via Web Search</span>
-      </div>`;
-  }
-
   if (spotlightGrid) {
     spotlightGrid.innerHTML = DATA.flagship
-      .map(
-        (item) => `
-      <article class="spotlight-card" data-card-shell="${item.id}">
-        <div>
-          <div class="micro-stage" data-open-project="${item.id}" role="button" tabindex="-1" aria-label="Inspect ${item.title}">
-            <span class="stage-badge-top">${item.outcomeBadge}</span>
-            ${buildMicroScene(item.sceneType)}
-          </div>
-          <div class="spotlight-content">
-            <div class="spotlight-title-row">
-              <h3 class="spotlight-title">${item.title}</h3>
-              <span class="spotlight-domain">${item.domain}</span>
+      .map((item) => {
+        const hasMulti = item.screenshots && item.screenshots.length > 1;
+        const screenPillsHtml = hasMulti
+          ? `<div class="card-screen-pills" data-card-pills="${item.id}">
+               ${item.screenshots
+                 .map(
+                   (_, idx) =>
+                     `<button type="button" class="card-screen-btn${idx === 0 ? " active" : ""}" data-card-shot="${idx}" aria-label="Preview screen ${idx + 1} of ${item.title}">${idx + 1}</button>`
+                 )
+                 .join("")}
+             </div>`
+          : "";
+
+        return `
+        <article class="spotlight-card" data-card-shell="${item.id}">
+          <div>
+            <div class="screenshot-mat" data-accent="${item.accentTheme}" data-open-project="${item.id}" role="button" tabindex="-1" aria-label="Inspect ${item.title}">
+              <div class="mat-top-bar">
+                <span class="mat-glass-badge">${item.outcomeBadge}</span>
+                ${screenPillsHtml}
+              </div>
+              <div class="app-window-frame">
+                <img
+                  class="app-window-img"
+                  data-card-img="${item.id}"
+                  src="${item.previewImage}"
+                  alt="${item.previewAlt || item.title}"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <p class="spotlight-summary">${item.simpleSummary}</p>
+
+            <div class="spotlight-content">
+              <div class="spotlight-title-row">
+                <h3 class="spotlight-title">${item.title}</h3>
+                <span class="domain-color-pill" data-accent="${item.accentTheme}">${item.domain}</span>
+              </div>
+              <p class="spotlight-summary">${item.simpleSummary}</p>
+            </div>
           </div>
-        </div>
-        <div class="spotlight-footer">
-          <button type="button" class="inspect-btn" data-open-project="${item.id}">
-            <span>View Project</span>
-            <span aria-hidden="true">→</span>
-          </button>
-          <a class="live-out-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">
-            Live App ↗
-          </a>
-        </div>
-      </article>`
-      )
+
+          <div class="spotlight-footer">
+            <button type="button" class="inspect-btn" data-open-project="${item.id}">
+              <span>View Project</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a class="live-out-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">
+              Live App ↗
+            </a>
+          </div>
+        </article>`;
+      })
       .join("");
 
-    /* 21st.dev Cursor-Tracked Radial Border Spotlight */
     spotlightGrid.querySelectorAll(".spotlight-card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
@@ -308,10 +209,30 @@
         card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
       });
     });
+
+    /* Handle On-Card Screen 1 / Screen 2 Quick Toggle */
+    spotlightGrid.addEventListener("click", (e) => {
+      const pillBtn = e.target.closest("[data-card-shot]");
+      if (!pillBtn) return;
+      e.stopPropagation();
+      const group = pillBtn.closest("[data-card-pills]");
+      if (!group) return;
+      const projId = group.getAttribute("data-card-pills");
+      const proj = DATA.flagship.find((f) => f.id === projId);
+      const idx = Number(pillBtn.getAttribute("data-card-shot"));
+      if (!proj || !proj.screenshots || !proj.screenshots[idx]) return;
+
+      group.querySelectorAll(".card-screen-btn").forEach((b) => b.classList.toggle("active", b === pillBtn));
+      const imgEl = spotlightGrid.querySelector(`[data-card-img="${projId}"]`);
+      if (imgEl) {
+        imgEl.src = proj.screenshots[idx].src;
+        imgEl.alt = proj.screenshots[idx].caption;
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
-     6. Render Swiss Editorial Archive Rows (Remaining 6 Repositories)
+     5. Render Swiss Editorial Archive Rows
      ------------------------------------------------------------------------ */
   const swissArchiveCard = document.getElementById("swissArchiveCard");
   const archiveFilterRail = document.getElementById("archiveFilterRail");
@@ -324,10 +245,13 @@
       .map(
         (row) => `
       <button type="button" class="archive-row" data-open-project="${row.id}" data-card-shell="${row.id}">
-        <span class="archive-row-title">${row.title}</span>
+        <span class="archive-title-wrap">
+          <span class="accent-dot" data-accent="${row.accentTheme || "indigo"}" aria-hidden="true"></span>
+          <span class="archive-row-title">${row.title}</span>
+        </span>
         <span class="archive-row-desc">${row.simpleSummary}</span>
         <span class="archive-row-meta">
-          <span class="archive-domain-chip">${row.domain}</span>
+          <span class="domain-color-pill" data-accent="${row.accentTheme || "indigo"}">${row.domain}</span>
           <span class="archive-arrow" aria-hidden="true">→</span>
         </span>
       </button>`
@@ -348,11 +272,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Centered Case-Study Modal with Native View Transitions Shared-Element Morph
+     6. Centered Morphing Case-Study Modal (With Real-Screenshot Switcher)
      ------------------------------------------------------------------------ */
   const modalOverlay = document.getElementById("caseModalOverlay");
   const modalDialog = document.getElementById("caseModalDialog");
-  const modalDomain = document.getElementById("modalDomainLine");
+  const modalDomainPill = document.getElementById("modalDomainPill");
   const modalTitle = document.getElementById("modalTitleHeading");
   const paneOverview = document.getElementById("paneOverview");
   const paneHow = document.getElementById("paneHow");
@@ -364,6 +288,7 @@
 
   let activeSourceCard = null;
   let lastFocus = null;
+  let currentModalItem = null;
 
   function setModalTab(tabId) {
     if (!modalTabsRail) return;
@@ -386,49 +311,79 @@
   }
 
   function populateModal(item) {
-    modalDomain.textContent = item.domain;
+    currentModalItem = item;
+    modalDomainPill.textContent = item.domain;
+    modalDomainPill.setAttribute("data-accent", item.accentTheme || "indigo");
     modalTitle.textContent = item.title;
 
+    let galleryHtml = "";
+    if (item.screenshots && item.screenshots.length) {
+      const first = item.screenshots[0];
+      const togglesHtml =
+        item.screenshots.length > 1
+          ? `<div class="modal-shot-toggles">
+               ${item.screenshots
+                 .map(
+                   (_, idx) =>
+                     `<button type="button" class="shot-toggle-btn${idx === 0 ? " active" : ""}" data-shot-idx="${idx}">Screen ${idx + 1}</button>`
+                 )
+                 .join("")}
+             </div>`
+          : "";
+
+      galleryHtml = `
+        <div class="modal-shot-showcase" data-accent="${item.accentTheme || "indigo"}">
+          <div class="modal-shot-frame">
+            <img id="modalActiveShotImg" src="${first.src}" alt="${first.caption}" />
+          </div>
+          <div class="modal-shot-bar">
+            <span class="modal-shot-caption" id="modalActiveShotCap">${first.caption}</span>
+            ${togglesHtml}
+          </div>
+        </div>`;
+    }
+
     paneOverview.innerHTML = `
+      ${galleryHtml}
       <p class="modal-lead-copy">${item.modalOverview}</p>
       <div class="metrics-row-3">
         ${item.metrics
-        .map(
-          (m) => `
+          .map(
+            (m) => `
           <div class="metric-box">
             <strong>${m.value}</strong>
             <span>${m.label}</span>
           </div>`
-        )
-        .join("")}
+          )
+          .join("")}
       </div>
     `;
 
     paneHow.innerHTML = `
       <ul class="clean-step-list">
         ${item.howItWorks
-        .map(
-          (s, i) => `
+          .map(
+            (s, i) => `
           <li>
             <span class="step-dot">${i + 1}</span>
             <span>${s}</span>
           </li>`
-        )
-        .join("")}
+          )
+          .join("")}
       </ul>
     `;
 
     paneTech.innerHTML = `
       <ul class="clean-step-list">
         ${item.validation
-        .map(
-          (v) => `
+          .map(
+            (v) => `
           <li>
             <span class="step-dot">✓</span>
             <span>${v}</span>
           </li>`
-        )
-        .join("")}
+          )
+          .join("")}
       </ul>
       <div class="stack-pills">
         ${item.stack.map((s) => `<span class="stack-chip">${s}</span>`).join("")}
@@ -439,11 +394,6 @@
     if (item.liveUrl) {
       actions.push(
         `<a class="primary-pill-btn compact" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${item.liveLabel || "Open Live App"} ↗</a>`
-      );
-    }
-    if (item.secondaryLiveUrl) {
-      actions.push(
-        `<a class="secondary-pill-btn" style="padding-block:8px;font-size:0.81rem;" href="${item.secondaryLiveUrl}" target="_blank" rel="noopener noreferrer">${item.secondaryLiveLabel} ↗</a>`
       );
     }
     if (item.repoUrl && !item.isPrivate) {
@@ -460,6 +410,24 @@
       actions.push(`<span class="stack-chip">Private R&amp;D Repository</span>`);
     }
     modalLinksRow.innerHTML = actions.join("");
+  }
+
+  if (paneOverview) {
+    paneOverview.addEventListener("click", (e) => {
+      const shotBtn = e.target.closest("[data-shot-idx]");
+      if (!shotBtn || !currentModalItem || !currentModalItem.screenshots) return;
+      const idx = Number(shotBtn.dataset.shotIdx);
+      const shot = currentModalItem.screenshots[idx];
+      if (!shot) return;
+      paneOverview.querySelectorAll("[data-shot-idx]").forEach((b) => b.classList.toggle("active", b === shotBtn));
+      const imgEl = document.getElementById("modalActiveShotImg");
+      const capEl = document.getElementById("modalActiveShotCap");
+      if (imgEl) {
+        imgEl.src = shot.src;
+        imgEl.alt = shot.caption;
+      }
+      if (capEl) capEl.textContent = shot.caption;
+    });
   }
 
   function openProjectModal(projectId, triggerEl) {
@@ -522,6 +490,7 @@
   }
 
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-card-shot]")) return;
     const trigger = e.target.closest("[data-open-project]");
     if (trigger) {
       openProjectModal(trigger.getAttribute("data-open-project"), trigger);

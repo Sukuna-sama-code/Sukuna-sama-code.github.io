@@ -1,7 +1,6 @@
 /**
- * Vikram Kasu (@Sukuna-sama-code) — v3 Atelier Edition Dataset
- * - Surface level: Ultra-concise, plain-English 1-sentence clarity + single outcome badge (YC 5-Second Filter)
- * - Deep level: Structured Overview, How It Works, and Verified Benchmarks revealed inside the morphing Case-Study Modal
+ * Vikram Kasu (@Sukuna-sama-code) — Portfolio Dataset
+ * - Real in-app screenshots for Aster v3.0, Aetheris Pathology, MarkSecure Studio, and MoeMatch.
  */
 window.PORTFOLIO_DATA = {
   profile: {
@@ -16,30 +15,42 @@ window.PORTFOLIO_DATA = {
     {
       id: "aster",
       title: "Aster v3.0",
-      outcomeBadge: "Web-verified AI answers",
-      domain: "AI Workspace & Fact Checker",
-      simpleSummary: "A private AI assistant that checks its own claims against live Google Search before answering, paired with offline scientific math tools.",
-      sceneType: "aster",
+      outcomeBadge: "Web-verified AI · 100-digit math",
+      domain: "Hybrid AI & Science Workspace",
+      accentTheme: "sky",
+      simpleSummary: "A private local-and-web AI workspace that verifies answers via Google ADK search auditing and runs 100-digit offline scientific math.",
+      previewImage: "assets/screens/aster-chat.jpg",
+      previewAlt: "Aster v3.0 workspace interface showing Quiet clarity Verified knowledge chat and Online Verified ADK Auditor mode",
+      screenshots: [
+        {
+          src: "assets/screens/aster-chat.jpg",
+          caption: "Aster v3.0 Chat Workspace — Local Ollama runtime paired with Online Verified Google ADK auditing"
+        },
+        {
+          src: "assets/screens/aster-calc.jpg",
+          caption: "Deterministic Offline Math & Science Engine — Symbolic calculus, matrices & stats up to 100 digits"
+        }
+      ],
       liveUrl: "https://asterslm.onrender.com",
       repoUrl: "https://github.com/Sukuna-sama-code/AsterSLM_Frontend",
       secondaryRepoUrl: "https://github.com/Sukuna-sama-code/AsterSLM_Auditor_Backend",
-      secondaryRepoLabel: "Auditor Backend Repo",
-      modalOverview: "Standard chatbots often state wrong facts confidently. Aster v3.0 drafts responses locally with Ollama and routes factual claims through a two-agent Google ADK verification service that searches the web, flags inaccuracies, and attaches real source links—while keeping a 1-click Strict Offline toggle and built-in scientific calculators.",
+      secondaryRepoLabel: "ADK Auditor Backend Repo",
+      modalOverview: "Standard chatbots often state wrong facts confidently. Aster v3.0 pairs a local Ollama Small Language Model with a cloud Google ADK multi-agent auditor (Critic + Reviser agents) that checks factual claims against live Google Search and attaches real citations—alongside a 100% offline scientific calculation engine and local document RAG.",
       metrics: [
-        { value: "2-Agent Audit", label: "Critic + Reviser search verification" },
-        { value: "100 Digits", label: "Exact offline symbolic math engine" },
+        { value: "2-Agent ADK", label: "Critic + Reviser search verification" },
+        { value: "15–100 Digits", label: "Deterministic symbolic math suite" },
         { value: "Local RAG", label: "Private in-browser document search" }
       ],
       howItWorks: [
-        "Generates an initial draft locally via Ollama (or cloud prompt) with optional context from local user documents.",
-        "The Google ADK Critic Agent isolates testable factual claims and checks each against live Google Search results.",
-        "The Reviser Agent corrects any refuted statements and attaches clickable reference citations.",
-        "Renders an expandable Claim Audit Report alongside LaTeX equations and a 401-sample SVG function plotter."
+        "Drafts responses locally via Ollama (aster:latest) or cloud input, optionally grounded on up to 5 local documents via browser BM25 + Cosine RAG.",
+        "Routes answers through the deployed Google ADK Auditor backend, where critic_agent checks claims against live Google Search.",
+        "Reviser agent rewrites inaccurate claims cleanly and attaches clickable source references inside an expandable Audit Report drawer.",
+        "Includes 5 independent offline scientific tools: Symbolic Calculator, Unit Converter, Exact Statistics, Root Finder, and 401-Sample Function Plotter."
       ],
       validation: [
-        "Automatic cloud session recovery paired with a zero-network Strict Offline privacy mode.",
-        "Includes 5 deterministic math tools: Symbolic Calculator, Unit Converter, Exact Rational Stats, Root Finder, and Function Plotter.",
-        "Browser-side BM25 + Cosine RAG indexes up to 5 local files without uploading documents to external servers."
+        "Full-stack architecture spanning AsterSLM_Frontend (React 19 PWA) and AsterSLM_Auditor_Backend (Python 3.11 + Google ADK + Vertex AI/Gemini).",
+        "Supports 1-click Strict Offline Mode for zero network traffic while keeping exact symbolic math and local RAG active.",
+        "Backend verified with automated pytest integration checks and ADK AgentEvaluator test suites."
       ],
       stack: ["React 19", "TypeScript", "Python 3.11", "Google ADK", "Ollama SLM", "Tailwind CSS", "KaTeX", "PWA"]
     },
@@ -48,56 +59,78 @@ window.PORTFOLIO_DATA = {
       title: "Aetheris Pathology",
       outcomeBadge: "98.8% accuracy · Runs in browser",
       domain: "Medical Computer Vision",
-      simpleSummary: "Analyzes microscope lymph-node tissue scans directly inside a web browser and highlights regions of concern with visual heatmaps.",
-      sceneType: "aetheris",
+      accentTheme: "amber",
+      simpleSummary: "Inspects microscope lymph-node biopsy scans directly in the browser with 4× rotational consensus and Layer-4 Grad-CAM heatmaps.",
+      previewImage: "assets/screens/aetheris-hero.jpg",
+      previewAlt: "Aetheris PCam Pathology v2 interface showing 98.80% blind accuracy, 0.9998 ROC-AUC, and tissue analysis controls",
+      screenshots: [
+        {
+          src: "assets/screens/aetheris-hero.jpg",
+          caption: "Aetheris PCam Pathology v2 — In-browser WebAssembly ResNet-34 workstation & verified 500-patch metrics"
+        },
+        {
+          src: "assets/screens/aetheris-optics.jpg",
+          caption: "Dual Optical Viewports — 6× Lanczos-4 H&E brightfield beside Layer-4 Grad-CAM activation & 4× TTA telemetry"
+        }
+      ],
       liveUrl: "https://huggingface.co/spaces/Sukuna-sama-code/Pcam-Cancer-Detector",
       repoUrl: "https://github.com/Sukuna-sama-code/PCam-Cancer-Detector",
-      modalOverview: "Aetheris brings computational pathology inspection into any standard browser with zero server GPU cost. By compressing a custom Center-Aware ResNet-34 neural network into a 20.76 MB WebAssembly module, it evaluates histopathology patches locally on the user's device and generates analytical Grad-CAM explainability maps in one pass.",
+      modalOverview: "Aetheris brings computational pathology inspection into any standard browser with zero server GPU cost. By compressing a custom Center-Aware ResNet-34 neural network into a 20.76 MB WebAssembly module, it evaluates H&E histopathology patches locally on the user's device and generates analytical Layer-4 Grad-CAM heatmaps in real time.",
       metrics: [
         { value: "0.9998 AUC", label: "500-patch blind benchmark (4× TTA)" },
         { value: "100% Sens.", label: "204 true positives · 0 false negatives" },
         { value: "20.76 MB", label: "INT8 ONNX WebAssembly SIMD model" }
       ],
       howItWorks: [
-        "Loads standard images or raw .tiff microscopy slides locally in the browser with 6× display clarity enhancement.",
-        "Evaluates 4 rotated views (0°, 90°, 180°, 270°) through an INT8-quantized Center-Aware ResNet-34 network.",
-        "Computes exact Layer-4 Grad-CAM spatial heatmaps to show which cellular structures drove the score.",
-        "Pairs an interactive before/after optical split curtain with CSV batch auditing and a 3D nuclear biomarker explorer."
+        "Loads standard images or raw .tif/.tiff microscopy slides locally in the browser with 6× Lanczos-4 HD display optics.",
+        "Evaluates 4 rotated orientations (0°, 90°, 180°, 270°) through an INT8-quantized Center-Aware ResNet-34 network.",
+        "Renders synced H&E brightfield and Layer-4 Grad-CAM viewports with spatial center-32×32 ROI attribution telemetry.",
+        "Includes multi-slide cohort batch screening and an interactive WebGL 3D nuclear morphometry Random Forest explorer."
       ],
       validation: [
-        "Blind 500-patch evaluation achieved 98.80% accuracy, 100.00% sensitivity, and 97.97% specificity.",
+        "Blind 500-patch evaluation achieved 98.80% accuracy, 0.9998 ROC-AUC, 100.00% sensitivity (0 FN), and 97.97% specificity.",
         "Custom 3×3 stride-1 stem + central 32×32 ROI dual pooling preserves fine nuclear detail lost by standard ResNet stems.",
-        "Includes an exported 180-tree Wisconsin Breast Cancer Random Forest running instantaneously in WebGL 3D."
+        "Exports all 180 Wisconsin Breast Cancer Random Forest trees for zero-latency client-side 3D biomarker exploration."
       ],
       stack: ["PyTorch", "ONNX Runtime Web", "WebAssembly SIMD", "ResNet-34", "Grad-CAM", "Plotly WebGL", "Hugging Face"]
     },
     {
       id: "marksecure",
       title: "MarkSecure Studio",
-      outcomeBadge: "IEEE published · 5-sector seal",
+      outcomeBadge: "5-sector stego · C2PA & Foil seals",
       domain: "Digital Watermarking & Forensics",
-      simpleSummary: "Protects certificates and media with invisible tamper-evident watermarks, pixel-edit heatmaps, and published IEEE research.",
-      sceneType: "marksecure",
+      accentTheme: "berry",
+      simpleSummary: "Secures certificates and high-res media with metallic foil shaders, anti-inpaint saliency anchoring, and invisible 5-sector steganography.",
+      previewImage: "assets/screens/marksecure-foil.png",
+      previewAlt: "MarkSecure Studio showing Hologram metallic foil watermarking, QR seal, and anti-inpaint saliency anchoring",
+      screenshots: [
+        {
+          src: "assets/screens/marksecure-foil.png",
+          caption: "Hologram Foil & Saliency Protection — Live metallic foil shader, QR seal & anti-inpaint optimal zone anchoring"
+        },
+        {
+          src: "assets/screens/marksecure-workspace.jpg",
+          caption: "MarkSecure 3-Column Studio — Dynamic credential tags, 300 built-in 4K/certificate samples & forensic controls"
+        }
+      ],
       liveUrl: "https://marksecurestudio.ai.studio/",
       repoUrl: "https://github.com/Sukuna-sama-code/vibe_coded_watermark_embedder_GAIStudio",
-      secondaryLiveUrl: "https://github.com/Sukuna-sama-code/vibe_coded_watermark_embedder_GAIStudio/tree/main/public/research",
-      secondaryLiveLabel: "Read IEEE Paper",
-      modalOverview: "MarkSecure Studio is a client-side media authenticity suite built to protect credentials, certificates, and photography. It pairs content-aware visible watermarks and metallic foil seals with redundant invisible steganography, tamper heatmaps, and C2PA provenance manifests—supported by an IEEE conference paper and software copyright filings.",
+      modalOverview: "MarkSecure Studio is a client-side media authenticity suite built to protect credentials, certificates, and photography. It pairs content-aware visible watermarks and hot-stamped metallic foil shaders (24K Gold, Rose Gold, Hologram, Obsidian) with redundant invisible steganography, tamper heatmaps, and C2PA provenance manifests.",
       metrics: [
         { value: "5-Sector LSB", label: "Crop-resilient Web Worker payloads" },
         { value: "500-Row CSV", label: "High-speed batch ZIP issuance" },
-        { value: "IEEE + IP", label: "ICCT manuscript & Form XIV filing" }
+        { value: "300 Samples", label: "Built-in 4K, web & certificate library" }
       ],
       howItWorks: [
-        "Detects image edges and visual saliency to position visible watermarks, metallic foil shaders, and QR seals cleanly.",
+        "Analyzes image edges and entropy saliency to auto-snap visible watermarks, brand seals, metallic foil shaders, and QR codes.",
         "Offloads 5-quadrant redundant steganographic encoding to background Web Workers so hidden ownership survives cropping.",
-        "Runs built-in attack simulators testing survival against compression, cropping, and AI inpainting passes.",
-        "Verifies suspect files using Error Level Analysis (ELA) pixel heatmaps and C2PA provenance inspection."
+        "Simulates cropping, recompression, and AI remover passes to verify payload survivability before distribution.",
+        "Inspects suspect files using Error Level Analysis (ELA) pixel heatmaps, canary honeytokens, and C2PA manifests."
       ],
       validation: [
-        "Published in an IEEE conference research paper alongside Indian Copyright Office Rule 70(5) / Form XIV software documentation.",
+        "Includes formal Indian Copyright Office Rule 70(5) / Form XIV software documentation and architectural specifications.",
         "Accompanied by a bitstream-compatible Python, OpenCV, and MoviePy reference backend for desktop and video workflows.",
-        "Includes 300 curated 4K photo and procedural certificate samples indexed via instant Ctrl+K search."
+        "60 FPS offscreen canvas engine with 400% magnifier loupe, before/after split, and Ctrl+K universal studio search."
       ],
       stack: ["React 19", "TypeScript", "Web Workers", "Canvas Shaders", "C2PA", "Python", "OpenCV", "Streamlit"]
     },
@@ -106,8 +139,20 @@ window.PORTFOLIO_DATA = {
       title: "MoeMatch",
       outcomeBadge: "19,956 titles · < 50ms speed",
       domain: "Hybrid ML Recommender",
+      accentTheme: "indigo",
       simpleSummary: "Blends plot, themes, and user ratings to recommend across nearly 20,000 anime titles in under 50 milliseconds on pure CPU.",
-      sceneType: "moematch",
+      previewImage: "assets/screens/moematch-hero.png",
+      previewAlt: "MoeMatch live web app showing 3D anime discovery stage, genre filters, and sub-50ms search",
+      screenshots: [
+        {
+          src: "assets/screens/moematch-hero.png",
+          caption: "MoeMatch Discovery Stage — 19,956 indexed titles, 3D cover cards, bilingual search & genre pills"
+        },
+        {
+          src: "assets/screens/moematch-picks.png",
+          caption: "Hybrid Multi-Seed Blending — Calibrated Match % rings and zero-sequel Season-1 recommendations"
+        }
+      ],
       liveUrl: "https://moematch-anime-engine.onrender.com/",
       repoUrl: "https://github.com/Sukuna-sama-code/MoeMatch",
       modalOverview: "MoeMatch is a fast, explainable machine learning discovery engine covering 19,956 titles across 21 genres and 52 themes. Using a compact 19,956 × 1,566 sparse matrix rather than heavy GPU servers, it blends multi-title tastes and mood vectors while automatically collapsing sequel clutter into clean Season-1 entry points.",
@@ -136,6 +181,7 @@ window.PORTFOLIO_DATA = {
       id: "marksecure-android",
       title: "MarkSecure for Android",
       category: "security",
+      accentTheme: "berry",
       domain: "Kotlin · Hardware Keystore",
       simpleSummary: "Native Android app that signs watermarked images using hardware-isolated Android Keystore ECDSA P-256 keys.",
       repoUrl: "https://github.com/Sukuna-sama-code/Mark-Secure-Studio-Android",
@@ -158,36 +204,10 @@ window.PORTFOLIO_DATA = {
       stack: ["Kotlin", "Android SDK 37", "Android Keystore", "ECDSA P-256", "WebCrypto", "TypeScript", "React"]
     },
     {
-      id: "aster-auditor",
-      title: "Google ADK Fact-Checker Backend",
-      category: "ai",
-      domain: "Python · Multi-Agent ADK",
-      simpleSummary: "Cloud multi-agent service that decomposes AI drafts into atomic claims and verifies them via Google Search.",
-      liveUrl: "https://asterslm.onrender.com",
-      liveLabel: "Try in Aster v3.0",
-      repoUrl: "https://github.com/Sukuna-sama-code/AsterSLM_Auditor_Backend",
-      modalOverview: "The multi-agent verification backend behind Aster v3.0. Built with Google's Agent Development Kit (ADK), it pairs a Critic Agent and a Reviser Agent to audit language-model answers against live web search evidence before returning corrected responses.",
-      metrics: [
-        { value: "Critic + Reviser", label: "Sequential multi-agent workflow" },
-        { value: "Live Search", label: "Built-in Google Search grounding" },
-        { value: "Evaluated", label: "Pytest + ADK AgentEvaluator" }
-      ],
-      howItWorks: [
-        "Accepts a question and an unverified LLM draft payload over its session API.",
-        "Critic Agent isolates specific factual assertions and queries Google Search to verify accuracy.",
-        "Produces an itemized verdict matrix flagging accurate, misleading, or false statements with sources.",
-        "Reviser Agent rewrites inaccurate claims cleanly while preserving accurate context."
-      ],
-      validation: [
-        "Supports dual deployment across Google Cloud Vertex AI Reasoning Engines and Gemini API.",
-        "Validated with automated pytest integration tests and ADK AgentEvaluator benchmark suites."
-      ],
-      stack: ["Python 3.11", "Google ADK", "Vertex AI", "Gemini API", "Google Search", "Pytest", "uv"]
-    },
-    {
       id: "jjk-vision-studio",
       title: "Fine-Grained Character Vision Studio",
       category: "ai",
+      accentTheme: "indigo",
       domain: "TypeScript · Multimodal Vision",
       simpleSummary: "Vision workbench distinguishing 80 look-alike anime and monochrome manga characters with an offline GPU fallback.",
       repoUrl: "https://github.com/Sukuna-sama-code/JJK_character_predictor_GAI",
@@ -212,6 +232,7 @@ window.PORTFOLIO_DATA = {
       id: "skin-triage-rnd",
       title: "Smartphone Skin Screening & Triage",
       category: "research",
+      accentTheme: "amber",
       domain: "PyTorch · Clinical Vision R&D",
       isPrivate: true,
       simpleSummary: "Multimodal research pipeline fusing smartphone lesion photos with patient symptoms to estimate dermatology urgency safely.",
@@ -234,34 +255,10 @@ window.PORTFOLIO_DATA = {
       stack: ["PyTorch", "ConvNeXt-Tiny", "OpenCV", "Multimodal Fusion", "Temperature Scaling", "Grad-CAM"]
     },
     {
-      id: "jjk-onnx-wasm",
-      title: "Pure Browser ONNX ResNet-50",
-      category: "research",
-      domain: "ONNX INT8 · WebAssembly",
-      isPrivate: true,
-      simpleSummary: "Locally trained 64-class ResNet-50 quantized from 93 MB to 25 MB to run 100% inside browser WebAssembly with zero APIs.",
-      liveUrl: "https://southeast-t693zdtll72.qoder.website",
-      modalOverview: "A pure neural-network engineering benchmark running zero external AI APIs. Trained via transfer learning on 3,841 curated frames (filtered from 13,460 raw captures) and quantized to static INT8 QDQ ONNX for direct client-side WebAssembly inference.",
-      metrics: [
-        { value: "93 -> 25 MB", label: "Static INT8 QDQ quantization" },
-        { value: "81.8% Top-5", label: "Held-out 391-frame test split" },
-        { value: "100% Local", label: "Zero external inference APIs" }
-      ],
-      howItWorks: [
-        "Deduplicated 13,460 raw character captures down to 3,841 clean show frames across train, val, and held-out test splits.",
-        "Fine-tuned ResNet-50 in PyTorch using AdamW and cosine learning-rate decay.",
-        "Calibrated static INT8 QDQ ONNX weights with parity verification for browser WebAssembly execution."
-      ],
-      validation: [
-        "Retains 80.8% Top-5 accuracy in 25 MB browser WASM compared to 81.8% Top-5 in 93 MB server FP32.",
-        "Documents negative experimental baselines (such as CLIP linear probing) transparently alongside full evaluation reports."
-      ],
-      stack: ["PyTorch", "ONNX Quantization", "ONNX Runtime Web", "TypeScript", "React"]
-    },
-    {
       id: "paws-whiskers",
       title: "Paws & Whiskers",
       category: "research",
+      accentTheme: "sky",
       domain: "Rapid Web Prototype",
       simpleSummary: "Playful single-prompt web application experiment exploring fast zero-to-one agentic UI generation.",
       liveUrl: "https://paws-and-whiskers.base44.app/",
