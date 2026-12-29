@@ -26,4 +26,4 @@ BTW IM IN DIRE NEED/HELP OF AN APP DESIGNER- ANYONE INTERESTED PLEASE COLAB!
 
 - **Email:** `nsmxa45vikram@gmail.com`
 - **GitHub:** [https://github.com/Sukuna-sama-code](https://github.com/Sukuna-sama-code)
-- **Discord** https://discord.com/channels/@me/1378649468702036051/1587472996950347957
+- **Discord** [https://discord.com/channels/@me/1378649468702036051/1587472996950347957](https://discord.com/users/961660086885949460)
