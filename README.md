@@ -1,4 +1,4 @@
-<img width="1148" height="1528" alt="WhatsApp Image 2026-12-29 at 7 09 36 PM" src="https://github.com/user-attachments/assets/a212d3d3-3970-4bc3-8baa-86448f00dfd9" /># Vikram Kasu — Developer Portfolio (`Sukuna-sama-code.github.io`)
+# Vikram Kasu — Developer Portfolio (`Sukuna-sama-code.github.io`)
 
 Live Site Target: **[https://sukuna-sama-code.github.io/](https://sukuna-sama-code.github.io/)**
 
