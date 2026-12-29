@@ -1,20 +1,305 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b15"><meta name="description" content="Vikram Kasu — developer exploring AI, computer vision, and creative engineering."><title>Vikram Kasu — Creative Developer</title><style>
-:root{color-scheme:dark;--bg:#070b15;--panel:#11192a;--stroke:#293750;--muted:#a5b2c9;--mint:#69f2dc;--purple:#b39bff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f1f5ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.noise{position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");z-index:10}.wrap{max-width:1180px;margin:auto;padding:0 28px}header{position:sticky;top:0;z-index:8;background:#080d18dc;backdrop-filter:blur(18px);border-bottom:1px solid #26334a}nav{height:70px;display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{font-weight:900;font-size:22px;letter-spacing:-1.5px}.logo span,.accent{color:var(--mint)}.links{display:flex;gap:27px;align-items:center}.links a{font-size:13px;color:#c4cee2}.links a:hover{color:var(--mint)}.outline,.btn,.chip,.filter{border:1px solid var(--stroke);border-radius:11px;background:#111b2e;color:#fff;padding:11px 15px}.btn{background:linear-gradient(110deg,#ad91ff,#64e8d9);color:#08101b;font-weight:800;border:0;display:inline-flex;align-items:center;gap:9px}.btn:hover,.outline:hover{transform:translateY(-2px);box-shadow:0 12px 35px #7560f333}.hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:15px;position:relative}.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--mint);text-transform:uppercase}.hero h1{font-size:clamp(48px,6.6vw,88px);line-height:1.01;letter-spacing:-.075em;margin:22px 0}.gradient{background:linear-gradient(115deg,#d0c1ff 10%,#a48dff 44%,#69f2dc 100%);background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.85;color:var(--muted);max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.stats{display:flex;gap:32px;margin-top:46px}.stat strong{display:block;font-size:23px}.stat small{color:var(--muted);font-size:12px}.visual{height:480px;position:relative;isolation:isolate;display:grid;place-items:center}.visual:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#8360d955,transparent 68%);filter:blur(35px);z-index:-1}#scene{width:100%;height:100%;display:block;touch-action:pan-y}.scroll{font-size:11px;color:#7d8ca9;letter-spacing:.18em;margin-top:35px}.section{padding:94px 0}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:30px}.section h2{font-size:clamp(32px,4vw,50px);letter-spacing:-.06em;margin:12px 0}.sub{color:var(--muted);line-height:1.8;max-width:580px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.filter{padding:8px 14px;font-size:12px;color:#c2cde0}.filter.active{border-color:var(--mint);color:var(--mint);background:#163033}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.project{border:1px solid var(--stroke);border-radius:19px;background:linear-gradient(150deg,#182239,#101827);overflow:hidden;transition:transform .22s,border-color .22s;min-width:0}.project:hover{transform:translateY(-6px);border-color:#7f76b8}.art{height:205px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 45% 35%,#54477e,#121b2e 72%)}.art svg{width:73%;height:75%;filter:drop-shadow(0 15px 20px #0006);transition:transform .4s}.project:hover .art svg{transform:scale(1.08) rotate(-3deg)}.art.cyan{background:radial-gradient(circle at 45% 35%,#226d7b,#121b2e 72%)}.art.rose{background:radial-gradient(circle at 45% 35%,#743a68,#121b2e 72%)}.art .art-label{position:absolute;top:15px;left:15px;font-size:10px;letter-spacing:.1em;padding:7px 9px;border:1px solid #ffffff45;border-radius:7px;background:#070b1577}.project-body{padding:23px}.project h3{font-size:19px;letter-spacing:-.035em;margin:0 0 10px}.project p{font-size:13px;color:var(--muted);line-height:1.7;min-height:67px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}.chip{font-size:10px;padding:6px 9px;color:#bdcbe0}.project-actions{display:flex;gap:9px;flex-wrap:wrap}.project-actions a,.project-actions button{font-size:12px;padding:10px 12px}.project-actions button{border:1px solid #5d748e;background:#172940;border-radius:10px;color:var(--mint)}.skills{display:flex;flex-wrap:wrap;gap:11px}.skill{border:1px solid var(--stroke);background:#111b2e;padding:14px 18px;border-radius:12px;color:#d8e2f3;font-size:13px}.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-card{border:1px solid #3b4164;border-radius:24px;padding:35px;background:radial-gradient(circle at 90% 10%,#39305c,#131b2c 65%);min-height:250px;display:flex;flex-direction:column;justify-content:space-between}.about-card .big{font-size:56px;font-weight:900;letter-spacing:-.08em}.about-card p{color:var(--muted);line-height:1.8}.contact{border:1px solid #33425d;border-radius:24px;background:radial-gradient(circle at 85% 10%,#2c385e,#101827 65%);padding:50px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{margin:0 0 12px}.footer{padding:30px 0;border-top:1px solid var(--stroke);display:flex;justify-content:space-between;gap:12px;color:#8798b5;font-size:12px}.modal{position:fixed;inset:0;background:#030711d9;backdrop-filter:blur(12px);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:#10192b;border:1px solid #52607c;border-radius:20px;padding:26px;box-shadow:0 25px 90px #000a}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.dialog h2{margin:0;font-size:24px}.close{background:transparent;border:1px solid #46546e;border-radius:9px;color:white;font-size:22px;padding:3px 10px}.demo-box{border:1px solid #3a4a65;background:#0b1323;border-radius:15px;padding:20px;margin:18px 0}.demo-box label{display:block;font-size:12px;color:#bdc8da;margin:14px 0 7px}.demo-box input,.demo-box select{width:100%;padding:11px;background:#17243a;color:white;border:1px solid #425471;border-radius:9px}.demo-output{border:1px dashed #5c7390;border-radius:12px;padding:25px;text-align:center;margin-top:18px;min-height:110px}.demo-output small{display:block;color:#9daec6;margin-top:10px}.disclaimer{font-size:12px;color:#aebbd1;line-height:1.6}.bar{height:12px;border-radius:20px;background:#243149;overflow:hidden;margin:12px 0}.bar>span{display:block;height:100%;width:45%;background:linear-gradient(90deg,#a68aff,#67e6da);transition:width .4s}.micrograph{height:150px;border-radius:13px;background:radial-gradient(circle at 24% 45%,#c075aa55 0 8%,transparent 9%),radial-gradient(circle at 60% 60%,#e68cb355 0 11%,transparent 12%),radial-gradient(circle at 75% 22%,#ba80b855 0 8%,transparent 9%),radial-gradient(circle at 50% 30%,#986da855 0 13%,transparent 14%),#33273e;position:relative;overflow:hidden}.micrograph:after{content:"ILLUSTRATIVE SAMPLE — NOT MEDICAL DATA";position:absolute;bottom:9px;left:10px;font-size:9px;letter-spacing:.1em;color:#fff9}.hidden{display:none!important}@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:65px}.visual{height:350px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.hero h1{font-size:clamp(48px,9vw,76px)}}@media(max-width:620px){.wrap{padding:0 19px}.links{gap:13px}.links a{font-size:11px}.links a:nth-child(2){display:none}.hero{padding-top:50px}.visual{height:290px}.grid{grid-template-columns:1fr}.section{padding:65px 0}.section-head{display:block}.contact{padding:27px;display:block}.contact .btn{margin-top:12px}.stats{gap:22px}.footer{display:block}.hero h1{font-size:50px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Kasu — Software &amp; AI Developer</title>
+  <meta name="description" content="Portfolio of Vikram Kasu (@Sukuna-sama-code) — building verifiable AI assistants, browser-native medical computer vision, digital security tools, and fast ML applications." />
+  <meta name="author" content="Vikram Kasu" />
+  <meta name="theme-color" content="#0A4622" />
 
-/* Reference-inspired cosmic lines, kept lightweight and CSS-only */
-.hero{position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:repeating-radial-gradient(ellipse at 82% 14%,transparent 0 17px,rgba(154,115,255,.18) 18px 19px,transparent 20px 27px);mask-image:linear-gradient(90deg,transparent 24%,black 100%)}
-.orbit{position:absolute;inset:14%;border:1px solid rgba(150,110,255,.22);border-radius:50%;transform:rotate(-25deg) scaleY(.45);pointer-events:none;box-shadow:0 0 28px rgba(112,77,225,.12)}
-.orbit-two{inset:4%;transform:rotate(48deg) scaleY(.6);border-color:rgba(87,226,218,.16)}
-.visual canvas{position:relative;z-index:1}
-.hero h1{font-size:clamp(2.7rem,5.6vw,5.5rem)}
-</style></head><body><div class="noise" aria-hidden="true"></div><header><nav class="wrap"><a class="logo" href="#top">VK<span>.</span>DEV</a><div class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="outline" href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></nav></header><main id="top"><section class="wrap hero"><div><div class="eyebrow">VIKRAM KASU · SOFTWARE & AI</div><h1>Hi, I’m <span class="gradient">Vikram.</span><br>I build things that matter.</h1><p class="lead">I'm <strong>Vikram Kasu</strong> — an engineering student exploring software development, artificial intelligence, computer vision, and creative technology. I turn ideas into useful, thoughtful digital experiences — and enjoy experimenting along the way.</p><div class="actions"><a class="btn" href="#projects">Explore my work ↗</a><a class="outline" href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div><div class="stats"><div class="stat"><strong>05</strong><small>Public projects</small></div><div class="stat"><strong>03</strong><small>Featured projects</small></div></div><div class="scroll">↓ SCROLL TO EXPLORE</div></div><div class="visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><canvas id="scene" role="img" aria-label="Animated interactive 3D-style torus made of luminous particles"></canvas></div></section><section id="projects" class="section wrap"><div class="eyebrow">SELECTED WORK</div><div class="section-head"><div><h2>Projects with <span class="gradient">purpose.</span></h2><p class="sub">Real public repositories, presented with interactive conceptual demos. Demos below are illustrative UI experiences, not deployed copies of the original applications.</p></div></div><div class="filters" aria-label="Project filters"><button class="filter active" data-filter="all" aria-pressed="true">All projects</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button class="filter" data-filter="ai" aria-pressed="false">AI & Vision</button></div><div class="grid">
-<article class="project" data-category="security"><div class="art"><div class="art-label">DOCUMENT SECURITY</div><svg viewBox="0 0 240 170" fill="none" aria-hidden="true"><rect x="62" y="12" width="116" height="146" rx="12" fill="#b39bff" fill-opacity=".18" stroke="#c8b8ff" stroke-width="2"/><path d="M88 47h65M88 65h65M88 83h45" stroke="#b9a9ee" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="114" r="23" stroke="#6bf3db" stroke-width="3"/><path d="m110 114 8 8 15-17" stroke="#6bf3db" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="project-body"><h3>Secure Certificate Watermark Framework</h3><p>Python-based certificate watermarking application with a Streamlit interface.</p><div class="tags"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Document Security</span></div><div class="project-actions"><button data-demo="watermark">Explore interaction ↗</button><a class="outline" target="_blank" rel="noopener noreferrer" href="https://github.com/Sukuna-sama-code/Secure-Certificate-Watermark-Framework">Source code ↗</a></div></div></article>
-<article class="project" data-category="ai"><div class="art cyan"><div class="art-label">MULTIMODAL VISION</div><svg viewBox="0 0 240 170" fill="none" aria-hidden="true"><circle cx="120" cy="85" r="64" stroke="#77eadc" stroke-width="2" stroke-dasharray="5 8"/><path d="M58 85q62-82 124 0-62 82-124 0Z" stroke="#b8fff0" stroke-width="4"/><circle cx="120" cy="85" r="22" fill="#6ee8dc" fill-opacity=".3" stroke="#b8fff0" stroke-width="4"/><circle cx="120" cy="85" r="9" fill="#c8fdf7"/></svg></div><div class="project-body"><h3>JJK Character Predictor</h3><p>An anime character recognition and vision exploration app combining web UI and AI tooling.</p><div class="tags"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vision AI</span></div><div class="project-actions"><button data-demo="vision">Explore interaction ↗</button><a class="outline" target="_blank" rel="noopener noreferrer" href="https://github.com/Sukuna-sama-code/JJK_character_predictor_GAI">Source code ↗</a></div></div></article>
-<article class="project" data-category="ai"><div class="art rose"><div class="art-label">RESEARCH EXPLORATION</div><svg viewBox="0 0 240 170" fill="none" aria-hidden="true"><circle cx="118" cy="83" r="59" stroke="#f1b5e0" stroke-width="3"/><circle cx="101" cy="70" r="24" fill="#dc91c5" fill-opacity=".4" stroke="#ffc2ea" stroke-width="2"/><circle cx="141" cy="96" r="21" fill="#d5a2dc" fill-opacity=".5" stroke="#ffc2ea" stroke-width="2"/><circle cx="100" cy="70" r="8" fill="#ffc2ea"/><circle cx="141" cy="96" r="7" fill="#ffc2ea"/><path d="M161 127l32 27" stroke="#e5b5ea" stroke-width="8" stroke-linecap="round"/></svg></div><div class="project-body"><h3>PCam Cancer Detector</h3><p>A computer vision project exploring image-based tissue classification. Research-oriented; not a clinical tool.</p><div class="tags"><span class="chip">Python</span><span class="chip">Computer Vision</span><span class="chip">ML</span></div><div class="project-actions"><button data-demo="pcam">Explore interaction ↗</button><a class="outline" target="_blank" rel="noopener noreferrer" href="https://github.com/Sukuna-sama-code/PCam-Cancer-Detector">Source code ↗</a></div></div></article>
-</div><p class="disclaimer" style="margin-top:22px">Additional public repositories: <a class="accent" href="https://github.com/Sukuna-sama-code/universal-watermarking-application" target="_blank" rel="noopener noreferrer">Universal Watermarking Application ↗</a> and <a class="accent" href="https://github.com/Sukuna-sama-code/Pets-" target="_blank" rel="noopener noreferrer">Pets- ↗</a>. Private repositories are intentionally excluded.</p></section><section class="section wrap" id="about"><div class="about"><div><div class="eyebrow">ABOUT</div><h2>Curious by <span class="gradient">design.</span></h2><p class="sub">My interests sit where software engineering, intelligent systems, and creative experimentation meet. I enjoy translating technical ideas into interactive experiences — from computer vision experiments to usable applications.</p><div class="skills"><span class="skill">Python</span><span class="skill">React & TypeScript</span><span class="skill">Computer Vision</span><span class="skill">AI Applications</span><span class="skill">Robotics</span></div></div><div class="about-card"><div class="eyebrow">Currently exploring</div><div class="big gradient">BUILD.<br>LEARN.<br>ITERATE.</div><p>Every repository is an opportunity to experiment, improve, and share what I discover.</p></div></div></section><section class="section wrap" id="contact"><div class="contact"><div><div class="eyebrow">CONTACT</div><h2>Have an idea worth building?</h2><p class="sub">Explore my repositories and reach out through my GitHub profile.</p></div><a class="btn" href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></div></section></main><footer class="wrap footer"><span>© <span id="year"></span> Vikram Kasu. Built with curiosity.</span><span>Designed & built by Vikram Kasu</span></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Concept demo</h2><button class="close" id="close" aria-label="Close demo">×</button></div><div id="demoContent"></div></div></div><script>
-(()=>{'use strict';document.getElementById('year').textContent=new Date().getFullYear();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,dpr=1,frame=0,mouseX=0,mouseY=0,visible=true;const dots=[];for(let i=0;i<700;i++){const u=(i/700)*Math.PI*2*13.37,v=(i/700)*Math.PI*2*7.71;dots.push([u,v]);}function resize(){const b=canvas.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}resize();addEventListener('resize',resize,{passive:true});canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mouseX=(e.clientX-r.left)/r.width-.5;mouseY=(e.clientY-r.top)/r.height-.5});canvas.addEventListener('pointerleave',()=>{mouseX=0;mouseY=0});const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!reduced&&!document.hidden&&!running){running=true;requestAnimationFrame(render)}});observer.observe(canvas);let running=false;function render(){if(!visible||document.hidden){running=false;return}ctx.clearRect(0,0,w,h);const t=reduced?.6:frame*.0035;const ay=t+mouseX*.9,ax=.65+Math.sin(t*.6)*.15+mouseY*.7;const ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);const scale=Math.min(w,h)*.95;const points=[];for(const [u,v] of dots){const rad=1.13+.43*Math.cos(v);let x=rad*Math.cos(u),y=rad*Math.sin(u),z=.43*Math.sin(v);let x1=x*ca-z*sa,z1=x*sa+z*ca,y1=y*cx-z1*sx,z2=y*sx+z1*cx;const p=3.6/(3.6-z2);points.push([w/2+x1*p*scale*.31,h/2+y1*p*scale*.31,z2,p])}points.sort((a,b)=>a[2]-b[2]);for(const [x,y,z,p] of points){const a=Math.max(.17,Math.min(.95,(z+1.8)/3.2));ctx.fillStyle=z>0?`rgba(111,245,220,${a})`:`rgba(170,145,255,${a})`;ctx.beginPath();ctx.arc(x,y,Math.max(.65,p*1.2),0,Math.PI*2);ctx.fill()}frame++;if(!reduced)requestAnimationFrame(render)}render();running=!reduced;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible&&!reduced&&!running){running=true;requestAnimationFrame(render)}});
-const filters=document.querySelectorAll('.filter');filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});document.querySelectorAll('.project').forEach(p=>p.classList.toggle('hidden',btn.dataset.filter!=='all'&&p.dataset.category!==btn.dataset.filter))}));const modal=document.getElementById('modal'),content=document.getElementById('demoContent'),title=document.getElementById('modalTitle'),close=document.getElementById('close');let previousFocus;const demos={watermark:{title:'Watermark Studio — UI concept',html:`<p class="disclaimer">Interactive illustration of document watermarking. This does not encrypt, upload, modify, or export a real certificate.</p><div class="demo-box"><label for="wm">Watermark text</label><input id="wm" maxlength="42" value="VERIFIED · SAMPLE"><label for="opacity">Watermark strength</label><input id="opacity" type="range" min="15" max="85" value="45"><div class="demo-output" style="background:linear-gradient(135deg,#eff4ff,#d6e3f4);color:#24314c"><strong style="font-size:19px">CERTIFICATE OF ACHIEVEMENT</strong><small style="color:#455777">This is a fictional sample certificate</small><div id="wmout" style="font-size:25px;font-weight:900;transform:rotate(-14deg);margin:20px 0;color:#5a5bc1;opacity:.45;overflow-wrap:anywhere">VERIFIED · SAMPLE</div><small style="color:#455777">DEMONSTRATION ONLY</small></div></div>`},vision:{title:'Vision Studio — UI concept',html:`<p class="disclaimer">A fictional classification interface to demonstrate user experience. No image analysis, model inference, or accuracy claims are performed.</p><div class="demo-box"><label for="character">Choose a sample character</label><select id="character"><option>Yuji Itadori</option><option>Satoru Gojo</option><option>Megumi Fushiguro</option><option>Nobara Kugisaki</option></select><button class="btn" id="simulate" style="margin-top:15px">Run simulated inference</button><div class="demo-output"><div id="visionResult">Select a character and run the demo</div><div class="bar"><span id="visionBar" style="width:0%"></span></div><small>Illustrative animation only — not a prediction</small></div></div>`},pcam:{title:'PCam Explorer — UI concept',html:`<p class="disclaimer">Educational interface mockup only. The graphic is synthetic and no real tissue sample is evaluated. This is not medical advice or a diagnostic tool.</p><div class="demo-box"><div class="micrograph" role="img" aria-label="Stylized synthetic tissue illustration"></div><label for="threshold">Visualization threshold (not clinical)</label><input type="range" id="threshold" min="0" max="100" value="50"><div class="demo-output"><strong>Visualization intensity: <span id="thresholdOut">50</span>%</strong><div class="bar"><span id="pcamBar" style="width:50%"></span></div><small>No model is running. This slider changes a visual indicator only.</small></div></div>`}};function openDemo(key){const d=demos[key];if(!d)return;previousFocus=document.activeElement;title.textContent=d.title;content.innerHTML=d.html;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();if(key==='watermark'){const a=document.getElementById('wm'),b=document.getElementById('opacity'),o=document.getElementById('wmout');a.addEventListener('input',()=>o.textContent=a.value||'SAMPLE');b.addEventListener('input',()=>o.style.opacity=String(+b.value/100))}if(key==='vision'){document.getElementById('simulate').addEventListener('click',()=>{const n=document.getElementById('character').value;document.getElementById('visionResult').textContent=`Simulated label: ${n}`;document.getElementById('visionBar').style.width='78%'})}if(key==='pcam'){const s=document.getElementById('threshold');s.addEventListener('input',()=>{document.getElementById('thresholdOut').textContent=s.value;document.getElementById('pcamBar').style.width=s.value+'%'})}}function closeDemo(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';previousFocus?.focus()}document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>openDemo(b.dataset.demo)));close.addEventListener('click',closeDemo);modal.addEventListener('click',e=>{if(e.target===modal)closeDemo()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeDemo();if(e.key==='Tab'&&modal.classList.contains('open')){const els=[...modal.querySelectorAll('button,input,select,a')].filter(el=>el.offsetParent!==null);if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}})})();
-</script></body></html>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vikram Kasu — Software &amp; AI Developer" />
+  <meta property="og:description" content="Explore selected AI, computer vision, digital watermarking, and machine learning projects by Vikram Kasu." />
+  <meta property="og:url" content="https://sukuna-sama-code.github.io/" />
 
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       Floating Rounded Editorial Studio Sheet
+       ==================================================================== -->
+  <div class="studio-sheet">
+    <!-- Top Floating Capsule Navigation -->
+    <header class="top-bar sheet-pad">
+      <a class="brand-cluster" href="#home">
+        <span class="brand-hex">VK</span>
+        <span>Vikram.Kasu</span>
+      </a>
+
+      <nav class="capsule-nav" id="topCapsuleNav" aria-label="Primary Navigation">
+        <span class="mint-glide-pill" aria-hidden="true"></span>
+        <a class="capsule-link active" href="#home">Home</a>
+        <a class="capsule-link" href="#work">Selected Work</a>
+        <a class="capsule-link" href="#capabilities">Focus</a>
+        <a class="capsule-link" href="#more">All Projects</a>
+        <a class="capsule-link" href="#directory">Links</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="handle-link" href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">@Sukuna-sama-code</a>
+        <a class="github-pill-btn" href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           Editorial Hero
+           ================================================================ -->
+      <section class="hero-stage sheet-pad" id="home">
+        <div class="hero-top-grid">
+          <div>
+            <h1 class="display-headline-top">
+              <span>Vikram Kasu</span>
+            </h1>
+          </div>
+
+          <div class="hero-counters" aria-label="Portfolio Overview Counts">
+            <div class="counter-item">
+              <div class="counter-num-row">
+                <span class="live-pulse-badge">Active</span>
+                <strong>10</strong>
+              </div>
+              <span>engineered repositories</span>
+            </div>
+            <div class="counter-item">
+              <strong>05</strong>
+              <span>live web applications</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom-grid" style="margin-top:36px;">
+          <div class="hero-intro-block">
+            <p>
+              I’m Vikram Kasu — building reliable AI assistants, browser-based computer vision, and secure applications designed for real people.
+            </p>
+            <span class="gentle-note">Simple overview first. Click any work to explore full details.</span>
+
+            <div class="hero-cta-cluster">
+              <a class="berry-cta-btn" href="#work">
+                <span>Explore my work</span>
+                <span class="inset-arrow-box" aria-hidden="true">↓</span>
+              </a>
+              <span class="soft-pill-tag">AI · Vision · Security</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           (02) Flagship Works — Clean 2x2 Grid, Simple Copy, Click for Deep Data
+           ================================================================ -->
+      <section class="editorial-section sheet-pad reveal" id="work">
+        <div class="section-intro-row">
+          <span class="section-index-tag">Selected Work</span>
+          <div class="section-heading-group">
+            <h2>Flagship projects, explained simply.</h2>
+            <p>
+              Four production applications spanning fact-checked AI, medical imaging, digital watermarking, and machine learning. Click <strong>View Details</strong> on any card to inspect its architecture and results.
+            </p>
+          </div>
+        </div>
+
+        <div class="flagship-grid" id="flagshipGrid"></div>
+      </section>
+
+      <!-- ================================================================
+           (03) Velvet Noir Capabilities Stage — High-Contrast Visual Layer
+           ================================================================ -->
+      <section class="sheet-pad reveal" id="capabilities">
+        <div class="dark-capabilities-stage">
+          <div class="section-intro-row" style="margin-bottom:36px;">
+            <span class="section-index-tag">Core Focus</span>
+            <div class="section-heading-group">
+              <h2>Focused on clarity, speed, and trust.</h2>
+              <p>
+                Turning research-grade AI and security ideas into responsive software that runs cleanly in the browser and in the cloud.
+              </p>
+            </div>
+          </div>
+
+          <div class="capabilities-trio">
+            <article class="cap-tile">
+              <span class="cap-num">Agentic AI</span>
+              <h3>AI that checks its own facts</h3>
+              <p>
+                Designing multi-agent workflows where language models verify their claims against live search before answering.
+              </p>
+            </article>
+
+            <article class="cap-tile">
+              <span class="cap-num">Computer Vision</span>
+              <h3>Neural networks in the browser</h3>
+              <p>
+                Compressing PyTorch vision models into lightweight WebAssembly modules for instant, private client-side analysis.
+              </p>
+            </article>
+
+            <article class="cap-tile">
+              <span class="cap-num">Digital Security &amp; 3D</span>
+              <h3>Tamper-proof media &amp; interactive apps</h3>
+              <p>
+                Building cryptographic watermarking tools, fast recommendation engines, and spatial experiences across web, Android, and Unreal Engine.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           (04) More Projects & Research — Spacious about.google Bento Grid
+           ================================================================ -->
+      <section class="editorial-section sheet-pad reveal" id="more">
+        <div class="section-intro-row" style="margin-bottom:24px;">
+          <span class="section-index-tag">All Projects</span>
+          <div class="section-heading-group">
+            <h2>More builds, mobile apps &amp; research.</h2>
+            <p>
+              Additional repositories across Android hardware security, backend AI services, clinical triage research, and rapid prototypes.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar-wrap">
+          <div class="filter-capsule" id="moreFilterCapsule" role="tablist" aria-label="Filter additional projects">
+            <span class="mint-glide-pill" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-cat="all">All (6)</button>
+            <button type="button" class="filter-btn" data-cat="ai">AI &amp; Vision</button>
+            <button type="button" class="filter-btn" data-cat="security">Mobile Security</button>
+            <button type="button" class="filter-btn" data-cat="research">R&amp;D &amp; Prototypes</button>
+          </div>
+        </div>
+
+        <div class="more-works-grid" id="moreWorksGrid"></div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         (05) about.google-Style 4-Column Directory Footer
+         (Single reliable Aetheris link + nsmxa45vikram@gmail.com at bottom)
+         ================================================================== -->
+    <footer class="google-style-footer sheet-pad" id="directory">
+      <div class="footer-columns">
+        <!-- Column 1: Live Applications -->
+        <div class="footer-col">
+          <h3>Live applications</h3>
+          <ul class="footer-list">
+            <li><a href="https://asterslm.onrender.com" target="_blank" rel="noopener noreferrer">Aster v3.0 Workspace</a></li>
+            <li><a href="https://huggingface.co/spaces/Sukuna-sama-code/Pcam-Cancer-Detector" target="_blank" rel="noopener noreferrer">Aetheris Pathology</a></li>
+            <li><a href="https://marksecurestudio.ai.studio/" target="_blank" rel="noopener noreferrer">MarkSecure Studio</a></li>
+            <li><a href="https://moematch-anime-engine.onrender.com/" target="_blank" rel="noopener noreferrer">MoeMatch Recommender</a></li>
+            <li><a href="https://southeast-t693zdtll72.qoder.website" target="_blank" rel="noopener noreferrer">JJK Browser ONNX Demo</a></li>
+            <li><a href="https://paws-and-whiskers.base44.app/" target="_blank" rel="noopener noreferrer">Paws &amp; Whiskers</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: GitHub Repositories -->
+        <div class="footer-col">
+          <h3>GitHub repositories</h3>
+          <ul class="footer-list">
+            <li><a href="https://github.com/Sukuna-sama-code/AsterSLM_Frontend" target="_blank" rel="noopener noreferrer">AsterSLM_Frontend</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/AsterSLM_Auditor_Backend" target="_blank" rel="noopener noreferrer">AsterSLM_Auditor_Backend</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/PCam-Cancer-Detector" target="_blank" rel="noopener noreferrer">PCam-Cancer-Detector</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/vibe_coded_watermark_embedder_GAIStudio" target="_blank" rel="noopener noreferrer">MarkSecure Studio (Web)</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/Mark-Secure-Studio-Android" target="_blank" rel="noopener noreferrer">Mark-Secure-Studio-Android</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/MoeMatch" target="_blank" rel="noopener noreferrer">MoeMatch</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/JJK_character_predictor_GAI" target="_blank" rel="noopener noreferrer">JJK_character_predictor_GAI</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/Pets-" target="_blank" rel="noopener noreferrer">Pets-</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Project Case Studies (Opens Centered Detail Modal) -->
+        <div class="footer-col">
+          <h3>Project details</h3>
+          <ul class="footer-list">
+            <li><button type="button" data-open-case="aster">Aster v3.0 Architecture</button></li>
+            <li><button type="button" data-open-case="aetheris">Aetheris Medical AI</button></li>
+            <li><button type="button" data-open-case="marksecure">MarkSecure &amp; Steganography</button></li>
+            <li><button type="button" data-open-case="marksecure-android">Android Keystore Signing</button></li>
+            <li><button type="button" data-open-case="moematch">MoeMatch ML Pipeline</button></li>
+            <li><button type="button" data-open-case="skin-triage-rnd">Dermatology Triage R&amp;D</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Research & Profile -->
+        <div class="footer-col">
+          <h3>More about my work</h3>
+          <ul class="footer-list">
+            <li><a href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">GitHub · @Sukuna-sama-code</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code?tab=repositories" target="_blank" rel="noopener noreferrer">All Public Repositories</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/vibe_coded_watermark_embedder_GAIStudio/tree/main/public/research" target="_blank" rel="noopener noreferrer">IEEE Research Paper</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/vibe_coded_watermark_embedder_GAIStudio/tree/main/copyright_submission_india" target="_blank" rel="noopener noreferrer">Software Copyright Filing</a></li>
+            <li><a href="https://github.com/Sukuna-sama-code/Sukuna-sama-code.github.io" target="_blank" rel="noopener noreferrer">Portfolio Source Code</a></li>
+            <li><button type="button" data-copy-mail>nsmxa45vikram@gmail.com</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Brand, Links, Mail ID, and Palette Selector -->
+      <div class="footer-bottom-row">
+        <div class="footer-left-meta">
+          <a class="footer-brand-name" href="#home">Vikram Kasu</a>
+          <div class="footer-sublinks">
+            <a href="https://github.com/Sukuna-sama-code" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="#work">Selected Work</a>
+            <a href="#more">All Projects</a>
+          </div>
+          <button type="button" class="footer-email-badge" data-copy-mail title="Click to copy email">
+            <span>nsmxa45vikram@gmail.com</span>
+          </button>
+        </div>
+
+        <div class="footer-right-controls">
+          <label for="aestheticModeSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Color Theme</label>
+          <select id="aestheticModeSelect" class="aesthetic-select" aria-label="Choose color aesthetic">
+            <option value="pearl">Pearl &amp; Emerald Studio</option>
+            <option value="noir">Velvet Noir Dark</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================
+       High-End Centered Architectural Case-Study Modal (On-Demand Depth)
+       ==================================================================== -->
+  <div class="case-modal-backdrop" id="caseModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="case-modal-card">
+      <div class="modal-hero-bar">
+        <div>
+          <div class="modal-eyebrow" id="modalEyebrow">CASE STUDY</div>
+          <h2 class="modal-title" id="modalTitle">Project Title</h2>
+        </div>
+        <button type="button" class="modal-close-circle" id="modalCloseBtn" aria-label="Close project details">×</button>
+      </div>
+
+      <div class="modal-tabs-bar" role="tablist" aria-label="Project detail sections">
+        <button type="button" class="modal-tab-btn active" role="tab" aria-selected="true" data-modal-tab="overview">Overview</button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="how">How It Works</button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="tech">Results &amp; Tech Stack</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="modal-pane active" id="modalPaneOverview" data-pane="overview" role="tabpanel"></div>
+        <div class="modal-pane" id="modalPaneHow" data-pane="how" role="tabpanel"></div>
+        <div class="modal-pane" id="modalPaneTech" data-pane="tech" role="tabpanel"></div>
+      </div>
+
+      <div class="modal-footer-bar">
+        <div class="modal-action-group" id="modalActionGroup"></div>
+        <span style="font-size:0.76rem;color:var(--ink-muted);">Press Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
+
+  <script src="scripts/projects-data.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
