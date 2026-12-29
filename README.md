@@ -16,10 +16,10 @@ Im very interested in AI/ML engineering, especially Agentic AI and app developme
 GoodBye I'll go sleep, i really need it, and hey u should take some rest too now and then...
 ## Featured Work
 
-- **Aster v3.0** — Private local-and-web AI workspace with live web-search fact-checking via Google ADK and built-in 100-digit offline scientific tools. ([Live App](https://asterslm.onrender.com))
+- **AsterSLM** — Private local-and-web AI (text-only small language model)workspace with live web-search fact-checking via Google ADK(LLM auditor free agent which verifies the answers produced by the model for correctness) and built-in 100-digit offline scientific tools. ([Live App](https://asterslm.onrender.com))
 - **Aetheris Pathology** — Browser-native ONNX WebAssembly medical imaging tool for histopathology scans with 4× TTA consensus and Layer-4 Grad-CAM heatmaps. ([Hugging Face Space](https://huggingface.co/spaces/Sukuna-sama-code/Pcam-Cancer-Detector))
-- **MarkSecure Studio** — Tamper-evident steganographic watermarking, metallic foil shaders, C2PA verification, and Android Keystore signing. ([Live Studio](https://marksecurestudio.ai.studio/))
-- **MoeMatch** — Sub-50ms hybrid ML recommendation engine across 19,956 titles powered by FastAPI and sparse feature vectors. ([Live App](https://moematch-anime-engine.onrender.com/))
+- **MarkSecure Studio** — A Digital watermarking suite with a five-layer defense mechanism for effective and robust watermarking(future aspect-trying to make the app's watermark so powerful that they wouldnt be removable even by gen-ai diffusion models like adobe generative fill etc) along with Tamper-evident steganographic watermarking, metallic foil shaders, C2PA verification, and Android Keystore signing. ([Live Studio](https://marksecurestudio.ai.studio/))
+- **MoeMatch** — Sub-50ms hybrid ML recommendation engine across 19,956 titles powered by FastAPI and sparse feature vectors.(Oh i absolutely love this!!! FOR YALL ANIME GEEKS AND NERDS OUT THERE!) ([Live App](https://moematch-anime-engine.onrender.com/))
 
 ## Contact
 
